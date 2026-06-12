@@ -1,0 +1,42 @@
+{
+  "xhr": [
+    {
+      "m": "GET",
+      "url": "https://sso.pjn.gov.ar/auth/realms/pjn/.well-known/openid-configuration"
+    }
+  ],
+  "all_hosts": {
+    "portalpjn.pjn.gov.ar": 4,
+    "sso.pjn.gov.ar": 15
+  },
+  "notes": [
+    "body_text=Poder Judicial de la Nación Argentina\nIngresar a Poder Judicial de la Nación\nUsuario\nContraseña\n¿Ha olvidado su contraseña?\nRecordamos que se encuentra vigente lo dispuesto en la Acordada 31/2011 de la Corte Suprema de Justicia de la Nación (Anexo II, punto 11) respecto de la intransferibilidad de los códigos y contraseña de usuarios asignados por el PJN\n¿Usuario nuevo? REGÍSTRESE"
+  ],
+  "captcha_dom": [],
+  "inputs": [
+    {
+      "type": "text",
+      "name": "username",
+      "ph": null,
+      "id": "username"
+    },
+    {
+      "type": "password",
+      "name": "password",
+      "ph": null,
+      "id": "password"
+    },
+    {
+      "type": "hidden",
+      "name": "credentialId",
+      "ph": null,
+      "id": "id-hidden-input"
+    },
+    {
+      "type": "submit",
+      "name": "login",
+      "ph": null,
+      "id": "kc-login"
+    }
+  ]
+}

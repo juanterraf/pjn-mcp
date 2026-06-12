@@ -1,0 +1,22 @@
+{
+  "https://api.pjn.gov.ar/usuario/info-inicial": {
+    "status": 200,
+    "mime": "application/json",
+    "body": "{\"verificarEmail\":true,\"appsConfigurables\":\"Portal, Deox, Notificaciones, Escritos\",\"haySugerencia\":true}"
+  },
+  "https://api.pjn.gov.ar/usuario/apps-config": {
+    "status": 200,
+    "mime": "application/json",
+    "body": "{}"
+  },
+  "https://api.pjn.gov.ar/usuario/apps": {
+    "status": 200,
+    "mime": "application/json",
+    "body": "[{\"id\":\"ad5d97e9-8640-4395-8f9c-20e247abef58\",\"enabled\":true,\"client_id\":\"pjn-portal\",\"external_access\":true,\"short_name\":\"Portal\",\"priority\":1,\"urls\":{\"root\":\"https://portalpjn.pjn.gov.ar\",\"home\":\"/\",\"templates\":{}},\"visible_in_app_store\":true,\"type\":\"APP\"},{\"id\":\"f0a9536f-6588-4f32-8fdc-b4eb3e5fd229\",\"enabled\":true,\"client_id\":\"pjn-scw\",\"name\":\"Sistema de Consultas Web\",\"description\":\"Sistema de consulta integral de expedientes para abogados, peritos, Fiscales y Defensores Oficiales y otros actores de la gestión judicial. Visualización de movimientos, documentos y todo aquello que conforma la actividad judicial/digital, en tiempo real.\",\"external_access\":true,\"short_name\":\"Consultas\",\"priority\":2,\"urls\":{\"root\":\"https://scw.pjn.gov.ar/scw\",\"home\":\"/homePrivado.seam\",\"templates\":{}},\"visible_in_app_store\":true,\"type\":\"APP\"},{\"id\":\"2229240e-0104-4aa9-9d2b-3d167ca629e3\",\"enabled\":true,\"client_id\":\"pjn-sne\",\"name\":\"Sistema de Notificaciones Electrónicas\",\"description\":\"Aplicación específica para la **VISUALIZACIÓN**, **ADMINISTRACION** y **CONFECCIÓN-ENVÍO** de notificaciones electrónicas.\",\"external_access\":true,\"short_name\":\"Notificaciones\",\"priority\":3,\"urls\":{\"root\":\"https://notif.pjn.gov.ar\",\"home\":\"/\",\"templates\":{}},\"visible_in_app_store\":true,\"type\":\"APP\"},{\"id\":\"499ae164-92ff-4361-a8d4-a2f6ae2b7258\",\"enabled\":true,\"client_id\":\"pjn-escritos\",\"name\":\"Sistema de Escritos Web\",\"description\":\"Aplicación específica para subir COPIAS DE ESCRITOS JUDICIALES, ESCRITOS DE MERO TRÁMITE y CONTESTACIÓN DE DEMANDA. Sencillo, intuitivo y apto para registrar la presentación del DOCUMENTO DIGITAL y la hora y fecha de su gestión.\",\"external_access\":true,\"short_name\":\"Escritos\",\"priority\":4,\"urls\":{\"root\":\"https://escritos.pjn.gov.ar\",\"home\":\"/\",\"templates\":{}},\"visible_in_app_store\":true,\"type\":\"APP\"},{\"id\":\"14f008cb-3732-42ee-a15b-2653e68943f8\",\"enabled\":true,\"client_id\":\"pjn-deox\",\"name\":\"Diligenciamiento Electrónico de Oficios\",\"description\":\"Aplicación especifica para la **VISUALIZACIONES**, **ADMINISTRACION** Y **CONFECCION DE OFICIOS ELECTRONICOS**\",\"external_access\":true,\"short_name\":\"DEOX\",\"priority\":6,\"urls\":{\"root\":\"https://deox.pjn.gov.ar/deox\",\"home\":\"/\",\"templates\":{}},\"visible_in_app_store\":true,\"type\":\"APP\"},{\"id\":\"10bf5091-eb60-4692-b847-c63bec162074\",\"enabled\":true,\"client_id\":\"csjn-iwec\",\"name\":\"Ingreso Web de Recursos Directos ante la CSJN\",\"description\":\"Módulo para realizar el ingreso Web de Recursos Directos ante la CSJN  (Recurso de queja por ordinario denegado, Recurso de queja por extraordinario denegado, Recurso por salto de instancia y Recurso de queja por retardo de justicia).\",\"external_access\":true,\"short_name\":\"IWECS\",\"priority\":7,\"urls\":{\"root\":\"https://iwecs.csjn.gov.ar\",\"home\":\"/\",\"templates\":{}},\"visible_in_app_store\":true,\"type\":\"APP\"},{\"id\":\"c877a5b7-426c-475e-a9ba-ad6d2e54ff41\",\"enabled\":true,\"client_id\":\"pjn-autorizados\",\"name\":\"Sistema de Autorizados\",\"description\":\"Aplicación que gestiona y administra usuarios como autorizados sobre los expedientes donde se encuentra relacionado, otorgando los permisos pertinentes para presentar Escritos, Notificaciones y acceder a expedientes a través del Sistema de Consulta Web\",\"external_access\":true,\"short_name\":\"Autorizados\",\"priority\":30,\"urls\":{\"root\":\"https://autorizados.pjn.gov.ar\",\"home\":\"/\",\"templates\":{}},\"visible_in_app_store\":true,\"type\":\"APP\"}]"
+  },
+  "https://api.pjn.gov.ar/eventos/?page=0&pageSize=20&categoria=judicial": {
+    "status": 200,
+    "mime": "application/json",
+    "body": "{\"items\":[],\"hasNext\":false,\"numberOfItems\":0,\"pageSize\":20,\"page\":0}"
+  }
+}

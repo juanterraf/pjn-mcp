@@ -1,0 +1,15 @@
+# Entornos
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Perfiles de navegador / datos de sesión (NUNCA commitear)
+chromeprofile/
+userdata/
+*.sqlite
+*.sqlite3
+
+# Datos sensibles del recon (expedientes reales)
+recon/scw_privado.html
+recon/widget_rendered.html

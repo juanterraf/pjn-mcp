@@ -1,0 +1,51 @@
+{
+  "requests": [
+    {
+      "m": "GET",
+      "url": "https://captcha.pjn.gov.ar/api/init.js?sitekey=SCW",
+      "t": "script"
+    },
+    {
+      "m": "GET",
+      "url": "https://captcha.pjn.gov.ar/api/widget.scw.ZUFqhfll2Czz9dQ4W4_aaIya-65cZEdzZOa2EhAjltznh7UPPOognRk2j1CqRkBc.html?sitekey=SCW",
+      "t": "document"
+    },
+    {
+      "m": "GET",
+      "url": "https://captcha.pjn.gov.ar/TSPD/?type=18",
+      "t": "script"
+    },
+    {
+      "m": "GET",
+      "url": "https://captcha.pjn.gov.ar/api/captcha.gZiivgmKBbRFSYEBIxquAqeih1UBBP9s7DHWUWgtYJnrbjAEQh2gR9ar13rLZxv9.scw.hL-bzH2sBcOB3ejA7jHV6KvmQjsXT4HvxV12pn3AxqJ7YNUzi9xfSM-V70N4lp3r.css?sitekey=SCW",
+      "t": "stylesheet"
+    },
+    {
+      "m": "GET",
+      "url": "https://captcha.pjn.gov.ar/TSPD/?type=21",
+      "t": "document"
+    },
+    {
+      "m": "POST",
+      "url": "https://captcha.pjn.gov.ar/api/acceptance?sitekey=SCW",
+      "t": "xhr"
+    }
+  ],
+  "frames": [
+    {
+      "name": "",
+      "url": "https://scw.pjn.gov.ar/scw/home.seam"
+    },
+    {
+      "name": "captcha-frame",
+      "url": "https://captcha.pjn.gov.ar/api/widget.scw.ZUFqhfll2Czz9dQ4W4_aaIya-65cZEdzZOa2EhAjltznh7UPPOognRk2j1CqRkBc.html?sitekey=SCW"
+    }
+  ],
+  "notes": [
+    "widget frame: https://captcha.pjn.gov.ar/api/widget.scw.ZUFqhfll2Czz9dQ4W4_aaIya-65cZEdzZOa2EhAjltznh7UPPOognRk2j1CqRkBc.html?sitekey=SCW",
+    "clicking widget button",
+    "after click: 1 img, 1 input in widget",
+    "img src=data:image/jpeg; charset=UTF-8; base64,/9j/4AAQSkZJRgABAgAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQg",
+    "input type=text ph=Ingrese el texto aquí"
+  ]
+}

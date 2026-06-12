@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- Fixture sintético: consulta PÚBLICA del SCW (home.seam) con captcha de imagen.
+     Reproduce las señales del detector: recursos de captcha.pjn.gov.ar, sitekey=SCW,
+     el iframe del widget pjn-captcha. Es una página JSF (tiene ViewState) PERO con
+     captcha y SIN la tabla de expedientes relacionados ni el menú de usuario logueado. -->
+<html lang="es">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"/>
+  <title>Sistema de Consultas Web</title>
+  <script src="https://captcha.pjn.gov.ar/api/init.js?sitekey=SCW"></script>
+</head>
+<body>
+  <form id="formConsultaPublica" name="formConsultaPublica" method="post" action="/scw/home.seam" accept-charset="ISO-8859-1">
+    <h2>Consulta de Causas</h2>
+    <div id="pjn-captcha" class="pjn-captcha">
+      <iframe name="captcha-frame" src="https://captcha.pjn.gov.ar/api/widget.scw.TOKEN.html?sitekey=SCW"></iframe>
+    </div>
+    <input type="submit" value="Consultar"/>
+    <input type="hidden" name="javax.faces.ViewState" id="javax.faces.ViewState" value="1234567890:0987654321" autocomplete="off"/>
+  </form>
+</body>
+</html>

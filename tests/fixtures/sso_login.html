@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- Fixture sintético: pantalla de login de Keycloak (sesión SCW expirada / no iniciada).
+     Reproduce las señales que el detector de sesión usa: dominio sso.pjn.gov.ar,
+     formulario de login Keycloak, textos "Iniciar sesión". SIN ViewState JSF ni tabla. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Iniciar sesión en PJN</title>
+  <link rel="stylesheet" href="https://sso.pjn.gov.ar/auth/resources/login/css/login.css"/>
+</head>
+<body class="kc-body">
+  <div id="kc-header"><div id="kc-header-wrapper">Poder Judicial de la Nación</div></div>
+  <div id="kc-content">
+    <div id="kc-form">
+      <form id="kc-form-login" action="https://sso.pjn.gov.ar/auth/realms/pjn/login-actions/authenticate?session_code=abc123" method="post">
+        <label for="username">Usuario o CUIT/CUIL</label>
+        <input id="username" name="username" type="text" autofocus/>
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password"/>
+        <input class="btn-primary" name="login" type="submit" value="Iniciar sesión"/>
+      </form>
+      <div id="kc-info"><a href="https://sso.pjn.gov.ar/auth/realms/pjn/login-actions/reset-credentials">¿Olvidó su contraseña?</a></div>
+    </div>
+  </div>
+</body>
+</html>

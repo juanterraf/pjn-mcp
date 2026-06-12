@@ -3,11 +3,14 @@
 MCP para seguir expedientes del PJN sin pelear con el captcha, apoyándose en la
 sesión autenticada del usuario (SSO Keycloak).
 
-> **Estado: reconocimiento terminado. El servidor MCP todavía NO está construido.**
-> Este repo nace de una sesión de recon ejecutada el **2026-06-11** (10:16–11:44).
-> Los artefactos de ese recon están en [`recon/`](recon/).
-> Origen: la sesión corrió suelta desde `C:\Users\ROG BY NG` y escribió a
-> `C:\tmp\pjn-recon`; acá quedó promovida a proyecto propio.
+> **Estado: MVP del servidor MCP construido y testeado.** El núcleo de valor
+> (login, listar, seguir, revisar movimientos) está implementado en
+> [`src/pjn_mcp/`](src/pjn_mcp/) con **28 tests** sobre la lógica pura (parsers,
+> forms, tracking) anclados a un fixture HTML real **sanitizado** (sin datos
+> personales). La capa Playwright (`browser.py`) está implementada pero no se
+> verifica en CI porque requiere una sesión SSO real del usuario.
+> El reconocimiento original se ejecutó el **2026-06-11**; sus artefactos están en
+> [`recon/`](recon/).
 
 ---
 
@@ -47,22 +50,79 @@ catálogo (`api.pjn.gov.ar`). El catálogo real de apps (de `GET https://api.pjn
 
 ---
 
-## Arquitectura propuesta (MVP)
+## Arquitectura (como está construida)
 
 **Motor:** Playwright + perfil de Chrome persistente. El usuario se loguea **una vez**
 (headed, sin captcha); la sesión persiste; cuando expira, se pide re-login.
 
+Diseño clave: **la lógica pura está separada de Playwright**, así se testea sin navegador.
+
+```
+src/pjn_mcp/
+  models.py    # dataclasses de dominio (Expediente, Movimiento, Novedad, …)
+  parsers.py   # HTML (str) -> modelos. Detección de sesión, lista, detalle. PURO.
+  forms.py     # deriva postbacks JSF/Mojarra (source-id por fila, ViewState). PURO.
+  tracking.py  # SQLite local: seguir/no-seguir + detectar novedades por "Últ. Act.".
+  browser.py   # ÚNICA capa con red: BrowserContext persistente (async, asyncio.Lock).
+  server.py    # FastMCP: expone las 6 tools (stdio).
+tests/         # 28 tests de parsers/forms/tracking contra fixtures sanitizados.
+```
+
 | Tool | Qué hace |
 |---|---|
-| `login()` | Abre el navegador para que el usuario entre (una vez). |
-| `listar_mis_expedientes()` | Lista de relacionados/favoritos: carátula, situación, última actuación. |
-| `ver_expediente(cám, nro, año)` | Detalle + movimientos de una causa. |
-| `seguir_expediente(...)` | Marca la causa para seguimiento (SQLite local). |
-| `revisar_movimientos()` | Compara "Últ. Act." y devuelve **solo las causas con novedad**. |
-| `consultar_publico(...)` *(opcional)* | Causas ajenas vía consulta pública (captcha puntual). |
+| `login()` | Abre el navegador (headed) para que el usuario entre por SSO (una vez). |
+| `listar_mis_expedientes()` | Lista de relacionados: nº/clave, carátula, dependencia, situación, última actuación. |
+| `ver_expediente(row_index)` | Detalle + movimientos de una causa de tu lista (por índice de fila). |
+| `seguir_expediente(clave)` / `dejar_de_seguir(clave)` | Marca/desmarca la causa para seguimiento (SQLite local). |
+| `revisar_movimientos()` | Compara "Últ. Act." y devuelve **solo las causas seguidas con novedad**. |
 
 **Privacidad:** todo local. El MCP guarda solo lo mínimo para el seguimiento
-(carátula + fechas de las causas elegidas) y **nunca la contraseña** (solo la sesión).
+(clave + carátula + última actuación de las causas elegidas) y **nunca la
+contraseña** (solo la sesión, en el perfil del navegador).
+
+> **Estado por tool:** `seguir`/`dejar_de_seguir`/`revisar_movimientos`/`listar` están
+> testeados a nivel de su lógica pura. `ver_expediente` (página de detalle) es
+> **provisional**: el parser de movimientos es best-effort porque todavía no hay un
+> HTML real capturado de la ficha de detalle; se endurecerá cuando exista ese fixture.
+
+---
+
+## Instalación y uso
+
+Requisitos: **Python 3.13.x recomendado** (3.11+ funciona; 3.14 corre OK pero no está
+en los classifiers oficiales de Playwright 1.60).
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python -m pip install -e .
+.\.venv\Scripts\python -m playwright install chromium   # descarga el navegador
+```
+
+Tests (no requieren navegador ni sesión):
+
+```powershell
+.\.venv\Scripts\python -m pip install -e ".[dev]"
+.\.venv\Scripts\python -m pytest -q
+```
+
+Registrar el servidor en Claude (stdio). Ejemplo de `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "pjn": {
+      "command": "C:\\dev\\pjn-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "pjn_mcp.server"]
+    }
+  }
+}
+```
+
+O con Claude Code: `claude mcp add pjn -- C:\dev\pjn-mcp\.venv\Scripts\python.exe -m pjn_mcp.server`.
+
+**Flujo:** `login()` una vez → `listar_mis_expedientes()` → `seguir_expediente(clave)` →
+`revisar_movimientos()` cada tanto (esto último **no abre expedientes ni resuelve
+captcha**: solo compara la columna "Últ. Act." de la lista privada).
 
 ---
 
@@ -81,8 +141,17 @@ catálogo (`api.pjn.gov.ar`). El catálogo real de apps (de `GET https://api.pjn
 
 ---
 
-## Próximo paso
+## Próximos pasos
 
-Construir el servidor MCP (Python + Playwright) implementando las 6 tools, empezando
-por `login()` + `listar_mis_expedientes()` + `revisar_movimientos()` (el núcleo de
-valor que evita el captcha por completo).
+1. **Probar `login()` end-to-end** con una sesión real y capturar el HTML de la ficha
+   de **detalle** de un expediente para reemplazar el parser provisional de
+   `parse_detalle` por uno anclado a estructura real (con su test).
+2. **Paginación**: el fixture trae 1 sola página; cuando un usuario tenga >1, capturar
+   el HTML del paginador y completar el salto de página en `parsers`/`browser`.
+3. **`consultar_publico(...)`** (opcional): causas ajenas vía consulta pública, con el
+   captcha resuelto puntualmente por el usuario.
+
+> Cómo se construyó: investigación y la implementación inicial se orquestaron con
+> múltiples agentes (Fable orquestando ejecutores Opus), seguidas de una **revisión
+> adversarial** que encontró y corrigió 2 bugs reales (source-id JSF con escape, y
+> matching por prefijo en el detalle). Ver el historial de commits.

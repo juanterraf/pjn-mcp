@@ -1,0 +1,775 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="es" xmlns="http://www.w3.org/1999/xhtml"><head><link href="/scw/javax.faces.resource/theme.css.seam?ln=primefaces-aristo" rel="stylesheet" type="text/css"/><link href="/scw/javax.faces.resource/bootstrap.css.seam?ln=css/bootstrap" rel="stylesheet" type="text/css"/><link href="/scw/javax.faces.resource/font-awesome.css.seam?ln=css/font-awesome-4.2.0/css" rel="stylesheet" type="text/css"/><script src="/scw/javax.faces.resource/jquery/jquery.js.seam?ln=primefaces" type="text/javascript"></script><script type="text/javascript">
+    $ = jQuery;
+</script><link href="/scw/javax.faces.resource/style.css.seam?ln=css/template" rel="stylesheet" type="text/css"/><script src="/scw/javax.faces.resource/ga.js.seam?ln=js/analytics" type="text/javascript"></script><script src="/scw/javax.faces.resource/footer.js.seam?ln=js/template" type="text/javascript"></script><link href="/scw/javax.faces.resource/style.css.seam?ln=css/filtroConsulta" rel="stylesheet" type="text/css"/><link href="/scw/javax.faces.resource/style.css.seam?ln=css/lista" rel="stylesheet" type="text/css"/><script src="/scw/javax.faces.resource/consulta-script.js.seam?ln=js/pages" type="text/javascript"></script><link href="/scw/javax.faces.resource/primefaces.css.seam?ln=primefaces" rel="stylesheet" type="text/css"/><script src="/scw/javax.faces.resource/jsf.js.seam?ln=javax.faces" type="text/javascript"></script><script src="/scw/javax.faces.resource/jquery.js.seam" type="text/javascript"></script><script src="/scw/javax.faces.resource/richfaces.js.seam" type="text/javascript"></script><script src="/scw/javax.faces.resource/richfaces-queue.js.seam" type="text/javascript"></script><script src="/scw/javax.faces.resource/richfaces-base-component.js.seam" type="text/javascript"></script><script src="/scw/javax.faces.resource/richfaces-event.js.seam" type="text/javascript"></script><link href="/scw/rfRes/datagrid.ecss.seam?db=eAG7ELb5HwAGqgLY&amp;ln=org.richfaces" rel="stylesheet" type="text/css"/><link href="/scw/rfRes/panel.ecss.seam?db=eAG7ELb5HwAGqgLY&amp;ln=org.richfaces" rel="stylesheet" type="text/css"/><script src="/scw/javax.faces.resource/jquery.position.js.seam" type="text/javascript"></script><script src="/scw/javax.faces.resource/popup.js.seam?ln=org.richfaces" type="text/javascript"></script><script src="/scw/javax.faces.resource/tooltip.js.seam?ln=org.richfaces" type="text/javascript"></script><link href="/scw/rfRes/tooltip.ecss.seam?db=eAG7ELb5HwAGqgLY&amp;ln=org.richfaces" rel="stylesheet" type="text/css"/><script src="/scw/javax.faces.resource/popupPanel.js.seam?ln=org.richfaces" type="text/javascript"></script><script src="/scw/javax.faces.resource/popupPanelBorders.js.seam?ln=org.richfaces" type="text/javascript"></script><script src="/scw/javax.faces.resource/popupPanelSizer.js.seam?ln=org.richfaces" type="text/javascript"></script><link href="/scw/rfRes/popupPanel.ecss.seam?db=eAG7ELb5HwAGqgLY&amp;ln=org.richfaces" rel="stylesheet" type="text/css"/><link href="/scw/javax.faces.resource/favorite.css.seam?ln=css/favorite" rel="stylesheet" type="text/css"/><script src="/scw/javax.faces.resource/jquery/jquery-plugins.js.seam?ln=primefaces" type="text/javascript"></script><script src="/scw/javax.faces.resource/primefaces.js.seam?ln=primefaces" type="text/javascript"></script><link href="/scw/javax.faces.resource/style.css.seam?ln=css/menu" rel="stylesheet" type="text/css"/><script src="/scw/javax.faces.resource/favorite.js.seam?ln=js/favorite" type="text/javascript"></script><script src="/scw/javax.faces.resource/spin.min.js.seam?ln=js/spin" type="text/javascript"></script><script src="/scw/javax.faces.resource/jquery.spin.js.seam?ln=js/spin" type="text/javascript"></script><link href="/scw/javax.faces.resource/style.css.seam?ln=css/pagination" rel="stylesheet" type="text/css"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="noindex" name="robots"/>
+<title>Sistema de Consultas Web</title>
+<link href="https://static.pjn.gov.ar/apps/pjn-scw/icon_fav.ico" rel="shortcut icon" type="image/x-icon"/><script src="/scw/javax.faces.resource/bootstrap.min.js.seam?ln=js/bootstrap" type="text/javascript"></script></head><head><link href="/scw/javax.faces.resource/theme.css.seam?ln=primefaces-aristo" rel="stylesheet" type="text/css"/><script type="text/javascript">
+    $ = jQuery;
+</script>
+<script type="text/javascript">
+			scw = window.scw = window.scw || {};
+			scw.analytics = scw.analytics || {};
+			scw.analytics.config = {siteId: 'UA-48831272-1' };
+		</script>
+<script type="text/javascript">
+			scw.analytics.init();
+			scw.analytics.trackUser('parte');
+		</script></head><body><span class="sr-only" id="accesoNVDA">Presione las teclas Control+Alt+A para acceder a la versión accesible de la aplicación</span>
+<form action="/scw/consultaListaRelacionados.seam" enctype="application/x-www-form-urlencoded" id="formAppBeta" method="post" name="formAppBeta">
+<input name="formAppBeta" type="hidden" value="formAppBeta"/>
+<a class="sr-only" href="#" id="formAppBeta:btnAccesoNVDA" onclick="jsf.util.chain(this,event,'return true;','mojarra.jsfcljs(document.getElementById(\'formAppBeta\'),{\'formAppBeta:btnAccesoNVDA\':\'formAppBeta:btnAccesoNVDA\'},\'\')');return false" style="display:none;"></a><input autocomplete="off" id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="-5705046952430423321:-880418505925492142"/>
+</form>
+<script type="text/javascript">
+	 //<![CDATA[
+        document.addEventListener('keydown', function(e) {
+
+            //esto es CTRL + ALT + A
+            if (e.ctrlKey && e.altKey && e.keyCode === 65) {
+
+            	if(confirm('Se habilitará el acceso a la nueva versión de la aplicación. ' + 
+    			'En caso de tener algún inconveniente podrá regresar a la versión actual. ' +
+    			'¿Desea continuar?')){
+	                e.preventDefault();
+	
+	                //clic al botón JSF para activar y hacer redirect
+	                document.getElementById('formAppBeta:btnAccesoNVDA').click();
+       			}
+            }
+        });
+    //]]>
+    </script>
+<div id="content">
+<div class="no-margin no-padding">
+<div class="blueGradient">
+<a href="https://scw.pjn.gov.ar/scw" style="text-decoration: none"></a><table>
+<tbody>
+<tr>
+<td>
+<h2 style="color: #FFFFFF; font-size: 22pt;"> Sistema de Consulta Web <small style="color: #B1B1B1">Poder Judicial de la Nación</small></h2></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<form action="/scw/consultaListaRelacionados.seam" enctype="application/x-www-form-urlencoded" id="j_idt24:menuNavigation" method="post" name="j_idt24:menuNavigation">
+<input name="j_idt24:menuNavigation" type="hidden" value="j_idt24:menuNavigation"/>
+<div class="navbar navbar-default navbar-static-top no-margin-bottom no-padding-bottom" role="navigation" style="min-height:0px;">
+<div class="navbar-header">
+<button class="navbar-toggle" data-target="#nav-header" data-toggle="collapse" type="button">
+<span class="sr-only">Menu</span>
+<i aria-hidden="true" class="fa fa-bars"></i>
+</button>
+</div>
+<hr class="font-color-white no-padding no-margin"/>
+<ul class="nav navbar-nav">
+<li>
+</li>
+</ul>
+<hr class="font-color-white no-padding no-margin"/>
+<ul class="nav navbar-nav">
+<li><a class="menu-btn-border-right menu-btn-focus" href="/scw/consultaListaRelacionados.seam?actionOutcome=%2Fhome.xhtml" id="j_idt24:menuNavigation:j_idt36:menuNuevaConsulta" type="submit"><i aria-hidden="true" class="fa fa-search fa-4"></i>
+				Nueva Consulta Pública
+			</a>
+</li>
+</ul>
+<div class="collapse navbar-collapse navbar-blue" id="nav-header">
+<ul class="nav navbar-nav navbar-right">
+<li class="dropdown">
+<a class="dropdown-toggle menu-btn-border" data-toggle="dropdown" href="#">
+<i aria-hidden="true" class="fa fa-list-ul fa-1"></i> Mis Expedientes<b class="caret"></b></a>
+<ul class="dropdown-menu">
+<li><a href="/scw/consultaListaRelacionados.seam?actionOutcome=%2FhomePrivado.xhtml" id="j_idt24:menuNavigation:j_idt41:btn-lista-relacionados" onclick="PF('dialog').show();" type="submit">Relacionados</a></li>
+<li><a href="/scw/consultaListaRelacionados.seam?actionOutcome=%2FconsultaListaFavoritos.xhtml" id="j_idt24:menuNavigation:j_idt41:btn-lista-favoritos" type="submit">Favoritos</a></li>
+<li></li>
+</ul>
+</li>
+<li class="dropdown usuario-dropdown">
+<a class="dropdown-toggle menu-btn-border-right" data-toggle="dropdown" href="#"><i aria-hidden="true" class="fa fa-user fa-1"></i> 20111111118<b class="caret"></b></a>
+<ul class="dropdown-menu">
+<li><a href="/scw/consultaListaRelacionados.seam?actionOutcome=%2FeditDatosPersonales.xhtml" id="j_idt24:menuNavigation:j_idt51:j_idt54" type="submit"><i aria-hidden="true" class="fa fa-cogs fa-1"></i>Datos Personales</a></li>
+<li><a href="/scw/consultaListaRelacionados.seam?actionMethod=consultaListaRelacionados.xhtml%3Aidentity.logout&amp;cid=975798" id="j_idt24:menuNavigation:j_idt51:j_idt57" type="submit"><i aria-hidden="true" class="fa fa-sign-out fa-1"></i>Cerrar sesión</a></li>
+</ul>
+</li>
+<li><a class="help" href="/scw/consultaListaRelacionados.seam?actionOutcome=%2Fayuda.xhtml" id="j_idt24:menuNavigation:j_idt66" title="Ayuda" type="submit"><i aria-hidden="true" class="fa fa-question-circle fa-lg"></i></a>
+</li>
+</ul>
+</div>
+</div><input autocomplete="off" id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="-5705046952430423321:-880418505925492142"/>
+</form>
+<div class="container"><div id="fcMsg"></div>
+<div class="container" id="consultaListaRelacionadosContainer">
+<div class="row">
+<div class="col-12 col-sm-12 col-md-12 col-lg-12">
+<h2 class="form_title">
+<i aria-hidden="true" class="fa fa-bars fa-4 colorGrey"></i><span class="colorTextGrey"> Lista de Expedientes Relacionados</span>
+</h2>
+<div class="row separator-sm"></div><div id="j_idt76:j_idt77">
+<form action="/scw/consultaListaRelacionados.seam" enctype="application/x-www-form-urlencoded" id="j_idt76:j_idt78" method="post" name="j_idt76:j_idt78">
+<input name="j_idt76:j_idt78" type="hidden" value="j_idt76:j_idt78"/>
+<div class="panel panel-success">
+<div class="panel-heading navbar-blue">
+<h3 class="panel-title font-color-white">Buscar expedientes donde intervengo como:</h3>
+</div>
+<div class="panel-body"><table class="rf-dg no-padding no-margin" id="j_idt76:j_idt78:dataTablePerfiles"><tbody class="rf-dg-body" id="j_idt76:j_idt78:dataTablePerfiles:dgb"><tr class="rf-dg-r"><td class="rf-dg-c"><input class="btn btn-default font-negrita font-size-xs margin-left-4" id="j_idt76:j_idt78:dataTablePerfiles:0:btnConsultaExpedientesSAU" name="j_idt76:j_idt78:dataTablePerfiles:0:btnConsultaExpedientesSAU" onclick="PF('dialog').show();" type="submit" value="AUTORIZADO NE"/></td><td class="rf-dg-c"><input class="btn btn-default font-negrita font-size-xs margin-left-4 active" id="j_idt76:j_idt78:dataTablePerfiles:1:btnConsultaExpedientesSAU" name="j_idt76:j_idt78:dataTablePerfiles:1:btnConsultaExpedientesSAU" onclick="PF('dialog').show();" type="submit" value="LETRADO"/></td></tr></tbody></table>
+</div>
+</div><input autocomplete="off" id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="-5705046952430423321:-880418505925492142"/>
+</form></div><div class="row" id="j_idt81">
+<div class="no-padding no-margin"></div></div>
+<div class="row panel-group no-padding-bottom no-margin-bottom" id="accordion">
+<div class="panel panel-default no-border padding-top-xs no-margin background-grey">
+<div class="row col-xs-12 col-sm-12 col-md-12 col-lg-12">
+<div class="col-md-7 col-lg-7 no-padding-left">
+<form action="/scw/consultaListaRelacionados.seam" enctype="application/x-www-form-urlencoded" id="j_idt83:j_idt85" method="post" name="j_idt83:j_idt85">
+<input name="j_idt83:j_idt85" type="hidden" value="j_idt83:j_idt85"/>
+<a class="btn background-gradient-blue btn-filter font-color-white" data-parent="#accordion" data-toggle="collapse" href="#collapseOne">
+<i aria-hidden="true" class="fa fa-share"></i> Personalizar Resultados
+			       		</a><input class="btn btn-filter font-color-white margin-left-sm background-gradient-blue" id="j_idt83:j_idt85:consultaFiltroSearchDejarNota" name="j_idt83:j_idt85:consultaFiltroSearchDejarNota" onclick="PF('dialog').show();" type="submit" value="Dejar nota"/><input autocomplete="off" id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="-5705046952430423321:-880418505925492142"/>
+</form>
+</div>
+<div class="col-md-4 col-lg-4 pull-right no-padding-right" style="position: relative; bottom: 10px;"><div class="rf-p tooltip-text no-border" id="j_idt83:j_idt88:info_en_tramite"><div class="rf-p-b rich-laguna-panel-no-header" id="j_idt83:j_idt88:info_en_tramite_body">
+<span class="label label-success pull-right padding-xs font-size-info no-negrita">
+<i aria-hidden="true" class="fa fa-info-circle"></i> Solo expedientes en trámite
+		       					</span><span id="j_idt83:j_idt88:j_idt90" style="display: none;"><span class="rf-tt" id="j_idt83:j_idt88:j_idt90:wrp" style="z-index:1000"><span class="rf-tt-cntr" id="j_idt83:j_idt88:j_idt90:cntr"><span class="rf-tt-cnt" id="j_idt83:j_idt88:j_idt90:content">
+<span style="white-space:nowrap">
+<span class="color-blue"><strong>Actualmente solo se muestran los expedientes en trámite.</strong></span>
+<br/>
+	        Utilizar la opción 'Personalizar Resultados' en caso de desear visualizar la totalidad de los expedientes.
+	    </span></span></span></span></span></div></div>
+</div>
+</div>
+<div class="panel-collapse collapse border-dark-grey" id="collapseOne">
+<div class="panel-body">
+<form accept-charset="ISO-8859-1" action="/scw/consultaListaRelacionados.seam" class="editForm form-horizontal no-margin no-padding" enctype="application/x-www-form-urlencoded" id="j_idt83:consultaExpediente" method="post" name="j_idt83:consultaExpediente">
+<input name="j_idt83:consultaExpediente" type="hidden" value="j_idt83:consultaExpediente"/>
+<div class="row">
+<div class="container"><div id="j_idt83:consultaExpediente:filters">
+<div class="container">
+<div class="row">
+<div class="form-group">
+<div class="col-12 col-sm-12 col-md-12 col-lg-12">
+<label class="col-sm-2 control-label" for="consultaExpediente">Jurisdicción</label><select class="form-control" id="j_idt83:consultaExpediente:camara" name="j_idt83:consultaExpediente:camara" size="1"> <option value="">Seleccione una opción</option>
+<option value="4">CNE - Cámara Nacional Electoral</option>
+<option value="27">FTU - Justicia Federal de Tucuman</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="row">
+<div class="form-group">
+<div class="col-12 col-sm-12 col-md-12 col-lg-12">
+<label class="col-sm-2 control-label" for="consultaExpediente">Número/Año</label><table>
+<tbody>
+<tr>
+<td><input class="form-control text-center" id="j_idt83:consultaExpediente:j_idt116:numero" name="j_idt83:consultaExpediente:j_idt116:numero" type="text"/></td>
+<td>
+<span>  /  </span></td>
+<td><input class="form-control text-center" id="j_idt83:consultaExpediente:j_idt118:anio" name="j_idt83:consultaExpediente:j_idt118:anio" type="text"/></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="row">
+<div class="form-group">
+<div class="col-12 col-sm-12 col-md-12 col-lg-12">
+<label class="col-sm-2 control-label" for="consultaExpediente">Carátula</label><input class="form-control width-lg" id="j_idt83:consultaExpediente:caratula" name="j_idt83:consultaExpediente:caratula" style="text-transform: uppercase;" type="text"/>
+</div>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="row">
+<div class="form-group">
+<div class="col-12 col-sm-12 col-md-12 col-lg-12">
+<label class="col-sm-2 control-label" for="consultaExpediente">Situación</label><select class="form-control" id="j_idt83:consultaExpediente:situation" name="j_idt83:consultaExpediente:situation" size="1" style="text-transform: uppercase;"> <option value="">Seleccione una opción</option>
+<option value="en_Letra">En letra</option>
+<option value="despacho">En despacho</option>
+<option value="confronte">Confronte</option>
+<option value="prestamo">Préstamo</option>
+<option value="giro">Giro</option>
+<option value="vista">Vista</option>
+<option value="sentencia">Sentencia</option>
+<option value="paralizado">Paralizado</option>
+<option value="archivo">Archivo</option>
+<option value="archivese">Archívese</option>
+<option value="archivo_provisorio">Archivo Provisorio</option>
+<option value="cuaderno_cancelado">Cuaderno cancelado</option>
+<option value="cuaderno_cerrado">Cuaderno cerrado</option>
+<option value="remision">Remisión</option>
+<option value="acumulado">Acumulado</option>
+<option value="a_destruir">A Destruir</option>
+<option value="destruido">Destruido</option>
+<option value="indefinido">Indefinido</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<div class="form-group">
+<div class="col-xs-12 col-sm-12 col-md-2 col-lg-2 control-label">
+<label for="consultaExpediente"></label>
+</div>
+<div class="col-xs-10 col-sm-10 col-md-10 col-lg-10">
+<div id="verTodos"><table>
+<tbody>
+<tr>
+<td><input name="j_idt83:consultaExpediente:j_idt132" type="checkbox"/></td>
+<td><span id="j_idt83:consultaExpediente:verTodosHelp"> Ver todos los expedientes</span></td>
+<td><div class="rf-p tooltip-text no-border" id="j_idt83:consultaExpediente:info_en_tramite"><div class="rf-p-b rich-laguna-panel-no-header" id="j_idt83:consultaExpediente:info_en_tramite_body">
+<i aria-hidden="true" class="fa fa-question-circle fa-3" style="cursor: pointer;"></i><span id="j_idt83:consultaExpediente:j_idt134" style="display: none;"><span class="rf-tt" id="j_idt83:consultaExpediente:j_idt134:wrp" style="z-index:1000"><span class="rf-tt-cntr" id="j_idt83:consultaExpediente:j_idt134:cntr"><span class="rf-tt-cnt" id="j_idt83:consultaExpediente:j_idt134:content">
+<span style="white-space:nowrap">
+<span class="color-blue"><strong>En la lista solo se muestran los expedientes en trámite.</strong></span>
+<br/>
+	        Seleccionar esta opción para incluir los expedientes que actualmente se encuentran fuera de trámite.
+	    </span></span></span></span></span></div></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+<div class="row">
+<div class="container">
+<div class="form-group">
+<div class="col-xs-12 col-sm-12 col-md-2 col-lg-2 control-label">
+<label for="consultaExpediente"></label>
+</div>
+<div class="col-xs-10 col-sm-10 col-md-10 col-lg-10">
+<div class="actionButtons"><input class="btn btn-primary background-grey-button border-dark-grey-sm" id="j_idt83:consultaExpediente:consultaFiltroSearchButtonSAU" name="j_idt83:consultaExpediente:consultaFiltroSearchButtonSAU" onclick="PF('dialog').show();" type="submit" value="Consultar"/>
+</div>
+</div>
+</div>
+</div>
+</div><input autocomplete="off" id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="-5705046952430423321:-880418505925492142"/>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-12 col-sm-12 col-md-12 col-lg-12">
+<form accept-charset="ISO-8859-1" action="/scw/consultaListaRelacionados.seam" class="editForm form-horizontal text-left" enctype="application/x-www-form-urlencoded" id="j_idt150:order_by_form" method="post" name="j_idt150:order_by_form">
+<input name="j_idt150:order_by_form" type="hidden" value="j_idt150:order_by_form"/>
+<div class="row">
+<div class="text-left no-padding-left no-margin-left">
+<div class="no-padding-bottom no-padding-left no-margin-left">
+<div class="">
+<label for="orderByCombo"></label>
+</div>
+<div class="text-left">
+<table>
+<tr>
+<td class="no-padding-left" style="width: 180px;"><select class="form-control" id="j_idt150:order_by_form:camara" name="j_idt150:order_by_form:camara" size="1"> <option value="">Ordenar Lista Por</option>
+<option value="CARATULA">CARATULA</option>
+<option value="OFICINA">OFICINA</option>
+<option value="SITUACION">SITUACION</option>
+<option value="FECHA">FECHA</option>
+</select>
+</td>
+<td class="no-padding-left"><a href="#" onclick="jsf.util.chain(this,event,'PF(\'dialog\').show();','mojarra.jsfcljs(document.getElementById(\'j_idt150:order_by_form\'),{\'j_idt150:order_by_form:j_idt165\':\'j_idt150:order_by_form:j_idt165\'},\'\')');return false">Ordenar</a>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="container">
+</div>
+</div><input autocomplete="off" id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="-5705046952430423321:-880418505925492142"/>
+</form>
+</div>
+</div>
+<div class="row">
+<div class="col-12 col-sm-12 col-md-12 col-lg-12"><div class="row" id="j_idt173">
+<style>
+				table > tbody > tr > td > div > a.btn {
+					width: inherit !important;
+					padding: 6px 12px !important;
+					height: inherit !important;
+				}
+			</style><div id="tablaConsultaLista:dejarNotaPopupID:dejarNotaPopup" style="visibility: hidden;"><div class="rf-pp-shade" id="tablaConsultaLista:dejarNotaPopupID:dejarNotaPopup_shade" style="z-index:100;"><button class="rf-pp-btn" id="tablaConsultaLista:dejarNotaPopupID:dejarNotaPopupFirstHref" name="tablaConsultaLista:dejarNotaPopupID:dejarNotaPopupfirstHref"></button></div><div class="rf-pp-cntr no-padding no-margin background-gradient-grey col-lg-5 col-sm-5 col-sm-11 col-xs-11" id="tablaConsultaLista:dejarNotaPopupID:dejarNotaPopup_container" style="position: fixed; z-index:100; "><div class="rf-pp-shdw" id="tablaConsultaLista:dejarNotaPopupID:dejarNotaPopup_shadow"></div><div class="rf-pp-cnt-scrlr" id="tablaConsultaLista:dejarNotaPopupID:dejarNotaPopup_content_scroller"><div class="rf-pp-cnt" id="tablaConsultaLista:dejarNotaPopupID:dejarNotaPopup_content">
+<form action="/scw/consultaListaRelacionados.seam" class="editForm" enctype="application/x-www-form-urlencoded" id="tablaConsultaLista:dejarNotaPopupID:dejarNotaForm" method="post" name="tablaConsultaLista:dejarNotaPopupID:dejarNotaForm">
+<input name="tablaConsultaLista:dejarNotaPopupID:dejarNotaForm" type="hidden" value="tablaConsultaLista:dejarNotaPopupID:dejarNotaForm"/>
+<div class="panel panel-default no-margin" div="panelDejarNota" role="alert">
+<div class="panel-heading" id="libroNotas"><strong>Libro de Notas Electrónicas</strong></div>
+<div class="panel-body" id="panelBody">
+<table id="tableConfirmarDejarNota" style="width: 100%">
+<h4 role="presentation">¿Confirma <strong>dejar nota</strong> en el expediente seleccionado?</h4>
+<div class="margin-top-sm" id="divPresentation" role="presentation"><input class="btn btn-success" id="tablaConsultaLista:dejarNotaPopupID:dejarNotaForm:botonAceptar" name="tablaConsultaLista:dejarNotaPopupID:dejarNotaForm:botonAceptar" onclick="jsf.util.chain(this,event,&quot;PF('dialog').show();&quot;,&quot;RichFaces.ajax(\&quot;tablaConsultaLista:dejarNotaPopupID:dejarNotaForm:botonAceptar\&quot;,event,{\&quot;incId\&quot;:\&quot;1\&quot;} )&quot;);return false;" type="submit" value="Confirmar"/>
+<a aria-hiden="true" class="btn btn-primary pull-right" href="#" onclick="RichFaces.$('tablaConsultaLista:dejarNotaPopupID:dejarNotaPopup').hide();">Cancelar</a>
+</div>
+</table>
+</div>
+</div><input autocomplete="off" id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="-5705046952430423321:-880418505925492142"/>
+</form></div></div></div><script type="text/javascript">new RichFaces.ui.PopupPanel("tablaConsultaLista:dejarNotaPopupID:dejarNotaPopup",{"autosized":true} );</script></div><div id="tablaConsultaLista:tablaConsulta">
+<script>
+			$(function() {
+				$(".btn.btn-default.dropdown-toggle").mouseenter(
+				       function(){ $(this).parent().addClass("open"); }
+				);
+
+				$(".btn.btn-default.dropdown-toggle").click(
+					       function(){ return false;; }
+				);
+				
+				$(".btn-group").mouseleave(
+				       function(){ $(this).removeClass("open"); }
+				);
+			});
+		</script>
+<form action="/scw/consultaListaRelacionados.seam" enctype="application/x-www-form-urlencoded" id="tablaConsultaLista:tablaConsultaForm" method="post" name="tablaConsultaLista:tablaConsultaForm">
+<input name="tablaConsultaLista:tablaConsultaForm" type="hidden" value="tablaConsultaLista:tablaConsultaForm"/>
+<table class="table-striped table-responsive border-dark-grey-sm width-all font-size-md" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable">
+<thead>
+<tr>
+<th class="background-gradient-blue font-color-white font-size-md-ext text-center min-height-header" scope="col">Expediente</th>
+<th class="background-gradient-blue font-color-white font-size-md-ext text-center min-height-header" scope="col">Dependencia</th>
+<th class="background-gradient-blue font-color-white font-size-md-ext text-center min-height-header" scope="col">Carátula</th>
+<th class="background-gradient-blue font-color-white font-size-md-ext text-center min-height-header" scope="col">Situación</th>
+<th class="background-gradient-blue font-color-white font-size-md-ext text-center min-height-header" scope="col">Últ. Act.</th>
+<th class="background-gradient-blue font-color-white font-size-md-ext text-center min-height-header" scope="col"> </th>
+<th class="background-gradient-blue font-color-white font-size-md-ext text-center min-height-header" scope="col"><div class="rf-p tooltip-text no-border" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:j_idt256"><div class="rf-p-b rich-laguna-panel-no-header" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:j_idt256_body">
+<i aria-hidden="true" class="fa fa-star-half-o" style="font-size: 12pt;"></i>
+<span class="sr-only">Agregar a favoritos: </span><span id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:j_idt258" style="display: none;"><span class="rf-tt" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:j_idt258:wrp" style="z-index:1000"><span class="rf-tt-cntr" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:j_idt258:cntr"><span class="rf-tt-cnt" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:j_idt258:content">
+<span style="white-space:nowrap">
+<span class="color-blue"><strong>Agregar/Quitar a Favoritos</strong></span>
+<span class="sr-only">Quitar de favoritos: </span>
+<br/> 
+					                Utilice esta opcion para agregar/quitar de manera rapida y facil cualquiera
+					                <br/>
+					                de sus expedientes relacionados a su lista de "mis expedientes".
+					            </span></span></span></span></span></div></div></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="column"> CNE 010001/2020</td>
+<td class="column">JUZGADO FEDERAL DE PRUEBA 1 - SECRETARIA ELECTORAL</td>
+<td class="column">ACTOR DE PRUEBA UNO C/ ORGANISMO DE PRUEBA S/A DETERMINAR</td>
+<td class="column">EN DESPACHO</td>
+<td class="column">19/10/2022</td>
+<td class="text-center">
+<div aria-label="..." class="btn-group" role="group"><a class="btn btn-default btn-sm no-margin" href="#" onclick="jsf.util.chain(this,event,'PF(\'dialog\').show();','mojarra.jsfcljs(document.getElementById(\'tablaConsultaLista:tablaConsultaForm\'),{\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:0:j_idt230\':\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:0:j_idt230\'},\'\')');return false">
+<i aria-hidden="true" class="fa fa-eye fa-lg"></i>
+<span class="sr-only">visualizar expediente: </span></a>
+<button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle" data-toggle="dropdown" type="button">
+<span class="caret"></span>
+<span class="sr-only">mas opciones</span>
+</button>
+<ul class="dropdown-menu text-left" style="min-width: auto; z-index:99999;">
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:0:j_idt234':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:0:j_idt234','conversationPropagation':'join'},'');return false">
+<span class="sr-only">Libro digital</span>
+<span><i class="fa fa-desktop"></i>  Libro digital</span></a>
+</li>
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:0:j_idt241':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:0:j_idt241','conversationPropagation':'join'},'_blank');return false" style="color:darkslategray">
+<span class="sr-only">Presentar escrito</span>
+<span><i class="fa fa-pencil"></i> Presentar escrito</span></a>
+</li>
+</ul>
+</div></td>
+<td class="text-center width-12"><a class="favorite text-center padding-left-sm" href="#" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:0:agregarAfavorito:outputLink" onclick="jsf.util.chain(this,event,'$(\'#favoriteProgress\').startFavoriteProgress();','mojarra.ab(this,event,\'action\',0,\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:0:agregarAfavorito:outputLink\')');return false">
+<script>
+				$("#favoriteProgress").spin(false);
+			</script>
+<i aria-hidden="true" class="fa fa-star-o" id="favoriteProgress"></i>
+<span></span></a></td>
+</tr>
+<tr>
+<td class="column"> 020002/2013</td>
+<td class="column">JUZGADO FEDERAL DE PRUEBA 2 - SECRETARIA CIVIL</td>
+<td class="column">ACTOR DE PRUEBA DOS C/ ENTE DE PRUEBA S/NULIDAD DE RESOLUCION ADMINISTRATIVA</td>
+<td class="column">EN LETRA</td>
+<td class="column">5/06/2026</td>
+<td class="text-center">
+<div aria-label="..." class="btn-group" role="group"><a class="btn btn-default btn-sm no-margin" href="#" onclick="jsf.util.chain(this,event,'PF(\'dialog\').show();','mojarra.jsfcljs(document.getElementById(\'tablaConsultaLista:tablaConsultaForm\'),{\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:1:j_idt230\':\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:1:j_idt230\'},\'\')');return false">
+<i aria-hidden="true" class="fa fa-eye fa-lg"></i>
+<span class="sr-only">visualizar expediente: </span></a>
+<button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle" data-toggle="dropdown" type="button">
+<span class="caret"></span>
+<span class="sr-only">mas opciones</span>
+</button>
+<ul class="dropdown-menu text-left" style="min-width: auto; z-index:99999;">
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:1:j_idt234':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:1:j_idt234','conversationPropagation':'join'},'');return false">
+<span class="sr-only">Libro digital</span>
+<span><i class="fa fa-desktop"></i>  Libro digital</span></a>
+</li>
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:1:j_idt241':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:1:j_idt241','conversationPropagation':'join'},'_blank');return false" style="color:darkslategray">
+<span class="sr-only">Presentar escrito</span>
+<span><i class="fa fa-pencil"></i> Presentar escrito</span></a>
+</li>
+</ul>
+</div></td>
+<td class="text-center width-12"><a class="favorite text-center padding-left-sm" href="#" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:1:agregarAfavorito:outputLink" onclick="jsf.util.chain(this,event,'$(\'#favoriteProgress\').startFavoriteProgress();','mojarra.ab(this,event,\'action\',0,\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:1:agregarAfavorito:outputLink\')');return false">
+<script>
+				$("#favoriteProgress").spin(false);
+			</script>
+<i aria-hidden="true" class="fa fa-star-o" id="favoriteProgress"></i>
+<span></span></a></td>
+</tr>
+<tr>
+<td class="column"> FTU 400001/1997/TO01/1</td>
+<td class="column">TRIBUNAL ORAL FEDERAL DE PRUEBA</td>
+<td class="column">INCIDENTE Nº 1 - QUERELLANTE: ENTIDAD DE PRUEBA IMPUTADO: PARTE DE PRUEBA Y OTRO S/ACTUACIONES COMPLEMENTARIAS</td>
+<td class="column">EN DESPACHO</td>
+<td class="column">20/04/2015</td>
+<td class="text-center">
+<div aria-label="..." class="btn-group" role="group"><a class="btn btn-default btn-sm no-margin" href="#" onclick="jsf.util.chain(this,event,'PF(\'dialog\').show();','mojarra.jsfcljs(document.getElementById(\'tablaConsultaLista:tablaConsultaForm\'),{\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:2:j_idt230\':\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:2:j_idt230\'},\'\')');return false">
+<i aria-hidden="true" class="fa fa-eye fa-lg"></i>
+<span class="sr-only">visualizar expediente: </span></a>
+<button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle" data-toggle="dropdown" type="button">
+<span class="caret"></span>
+<span class="sr-only">mas opciones</span>
+</button>
+<ul class="dropdown-menu text-left" style="min-width: auto; z-index:99999;">
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:2:j_idt234':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:2:j_idt234','conversationPropagation':'join'},'');return false">
+<span class="sr-only">Libro digital</span>
+<span><i class="fa fa-desktop"></i>  Libro digital</span></a>
+</li>
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:2:j_idt241':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:2:j_idt241','conversationPropagation':'join'},'_blank');return false" style="color:darkslategray">
+<span class="sr-only">Presentar escrito</span>
+<span><i class="fa fa-pencil"></i> Presentar escrito</span></a>
+</li>
+</ul>
+</div></td>
+<td class="text-center width-12"><a class="favorite text-center padding-left-sm" href="#" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:2:agregarAfavorito:outputLink" onclick="jsf.util.chain(this,event,'$(\'#favoriteProgress\').startFavoriteProgress();','mojarra.ab(this,event,\'action\',0,\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:2:agregarAfavorito:outputLink\')');return false">
+<script>
+				$("#favoriteProgress").spin(false);
+			</script>
+<i aria-hidden="true" class="fa fa-star-o" id="favoriteProgress"></i>
+<span></span></a></td>
+</tr>
+<tr>
+<td class="column"> FTU 400001/1997/TO01/4</td>
+<td class="column">TRIBUNAL ORAL FEDERAL DE PRUEBA - SECRETARIA</td>
+<td class="column">INCIDENTE Nº 4 - IMPUTADO: PARTE DE PRUEBA TRES Y OTRO S/SUSPENSION DE PROCESO A PRUEBA</td>
+<td class="column">EN DESPACHO</td>
+<td class="column">27/08/2019</td>
+<td class="text-center">
+<div aria-label="..." class="btn-group" role="group"><a class="btn btn-default btn-sm no-margin" href="#" onclick="jsf.util.chain(this,event,'PF(\'dialog\').show();','mojarra.jsfcljs(document.getElementById(\'tablaConsultaLista:tablaConsultaForm\'),{\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:3:j_idt230\':\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:3:j_idt230\'},\'\')');return false">
+<i aria-hidden="true" class="fa fa-eye fa-lg"></i>
+<span class="sr-only">visualizar expediente: </span></a>
+<button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle" data-toggle="dropdown" type="button">
+<span class="caret"></span>
+<span class="sr-only">mas opciones</span>
+</button>
+<ul class="dropdown-menu text-left" style="min-width: auto; z-index:99999;">
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:3:j_idt234':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:3:j_idt234','conversationPropagation':'join'},'');return false">
+<span class="sr-only">Libro digital</span>
+<span><i class="fa fa-desktop"></i>  Libro digital</span></a>
+</li>
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:3:j_idt241':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:3:j_idt241','conversationPropagation':'join'},'_blank');return false" style="color:darkslategray">
+<span class="sr-only">Presentar escrito</span>
+<span><i class="fa fa-pencil"></i> Presentar escrito</span></a>
+</li>
+</ul>
+</div></td>
+<td class="text-center width-12"><a class="favorite text-center padding-left-sm" href="#" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:3:agregarAfavorito:outputLink" onclick="jsf.util.chain(this,event,'$(\'#favoriteProgress\').startFavoriteProgress();','mojarra.ab(this,event,\'action\',0,\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:3:agregarAfavorito:outputLink\')');return false">
+<script>
+				$("#favoriteProgress").spin(false);
+			</script>
+<i aria-hidden="true" class="fa fa-star-o" id="favoriteProgress"></i>
+<span></span></a></td>
+</tr>
+<tr>
+<td class="column"> FTU 400001/1997/TO01/5</td>
+<td class="column">TRIBUNAL ORAL FEDERAL DE PRUEBA - SECRETARIA</td>
+<td class="column">INCIDENTE Nº 5 - IMPUTADO: PARTE DE PRUEBA TRES S/SUSPENSION DE PROCESO A PRUEBA</td>
+<td class="column">EN DESPACHO</td>
+<td class="column">12/11/2018</td>
+<td class="text-center">
+<div aria-label="..." class="btn-group" role="group"><a class="btn btn-default btn-sm no-margin" href="#" onclick="jsf.util.chain(this,event,'PF(\'dialog\').show();','mojarra.jsfcljs(document.getElementById(\'tablaConsultaLista:tablaConsultaForm\'),{\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:4:j_idt230\':\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:4:j_idt230\'},\'\')');return false">
+<i aria-hidden="true" class="fa fa-eye fa-lg"></i>
+<span class="sr-only">visualizar expediente: </span></a>
+<button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle" data-toggle="dropdown" type="button">
+<span class="caret"></span>
+<span class="sr-only">mas opciones</span>
+</button>
+<ul class="dropdown-menu text-left" style="min-width: auto; z-index:99999;">
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:4:j_idt234':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:4:j_idt234','conversationPropagation':'join'},'');return false">
+<span class="sr-only">Libro digital</span>
+<span><i class="fa fa-desktop"></i>  Libro digital</span></a>
+</li>
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:4:j_idt241':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:4:j_idt241','conversationPropagation':'join'},'_blank');return false" style="color:darkslategray">
+<span class="sr-only">Presentar escrito</span>
+<span><i class="fa fa-pencil"></i> Presentar escrito</span></a>
+</li>
+</ul>
+</div></td>
+<td class="text-center width-12"><a class="favorite text-center padding-left-sm" href="#" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:4:agregarAfavorito:outputLink" onclick="jsf.util.chain(this,event,'$(\'#favoriteProgress\').startFavoriteProgress();','mojarra.ab(this,event,\'action\',0,\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:4:agregarAfavorito:outputLink\')');return false">
+<script>
+				$("#favoriteProgress").spin(false);
+			</script>
+<i aria-hidden="true" class="fa fa-star-o" id="favoriteProgress"></i>
+<span></span></a></td>
+</tr>
+<tr>
+<td class="column"> CNE 010006/2019</td>
+<td class="column">JUZGADO FEDERAL DE PRUEBA 1 - SECRETARIA ELECTORAL</td>
+<td class="column">ACTOR DE PRUEBA SEIS C/ ORGANISMO DE PRUEBA S/AMPARO</td>
+<td class="column">GIRO</td>
+<td class="column">25/11/2014</td>
+<td class="text-center">
+<div aria-label="..." class="btn-group" role="group"><a class="btn btn-default btn-sm no-margin" href="#" onclick="jsf.util.chain(this,event,'PF(\'dialog\').show();','mojarra.jsfcljs(document.getElementById(\'tablaConsultaLista:tablaConsultaForm\'),{\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:5:j_idt230\':\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:5:j_idt230\'},\'\')');return false">
+<i aria-hidden="true" class="fa fa-eye fa-lg"></i>
+<span class="sr-only">visualizar expediente: </span></a>
+<button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle" data-toggle="dropdown" type="button">
+<span class="caret"></span>
+<span class="sr-only">mas opciones</span>
+</button>
+<ul class="dropdown-menu text-left" style="min-width: auto; z-index:99999;">
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:5:j_idt234':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:5:j_idt234','conversationPropagation':'join'},'');return false">
+<span class="sr-only">Libro digital</span>
+<span><i class="fa fa-desktop"></i>  Libro digital</span></a>
+</li>
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:5:j_idt241':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:5:j_idt241','conversationPropagation':'join'},'_blank');return false" style="color:darkslategray">
+<span class="sr-only">Presentar escrito</span>
+<span><i class="fa fa-pencil"></i> Presentar escrito</span></a>
+</li>
+</ul>
+</div></td>
+<td class="text-center width-12"><a class="favorite text-center padding-left-sm" href="#" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:5:agregarAfavorito:outputLink" onclick="jsf.util.chain(this,event,'$(\'#favoriteProgress\').startFavoriteProgress();','mojarra.ab(this,event,\'action\',0,\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:5:agregarAfavorito:outputLink\')');return false">
+<script>
+				$("#favoriteProgress").spin(false);
+			</script>
+<i aria-hidden="true" class="fa fa-star-o" id="favoriteProgress"></i>
+<span></span></a></td>
+</tr>
+<tr>
+<td class="column"> 020007/2014</td>
+<td class="column">CAMARA FEDERAL DE PRUEBA - SALA I</td>
+<td class="column">ACTOR DE PRUEBA SIETE C/ ESTADO DE PRUEBA S/DAÑOS Y PERJUICIOS</td>
+<td class="column">EN DESPACHO</td>
+<td class="column">11/06/2026</td>
+<td class="text-center">
+<div aria-label="..." class="btn-group" role="group"><a class="btn btn-default btn-sm no-margin" href="#" onclick="jsf.util.chain(this,event,'PF(\'dialog\').show();','mojarra.jsfcljs(document.getElementById(\'tablaConsultaLista:tablaConsultaForm\'),{\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:6:j_idt230\':\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:6:j_idt230\'},\'\')');return false">
+<i aria-hidden="true" class="fa fa-eye fa-lg"></i>
+<span class="sr-only">visualizar expediente: </span></a>
+<button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle" data-toggle="dropdown" type="button">
+<span class="caret"></span>
+<span class="sr-only">mas opciones</span>
+</button>
+<ul class="dropdown-menu text-left" style="min-width: auto; z-index:99999;">
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:6:j_idt234':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:6:j_idt234','conversationPropagation':'join'},'');return false">
+<span class="sr-only">Libro digital</span>
+<span><i class="fa fa-desktop"></i>  Libro digital</span></a>
+</li>
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:6:j_idt241':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:6:j_idt241','conversationPropagation':'join'},'_blank');return false" style="color:darkslategray">
+<span class="sr-only">Presentar escrito</span>
+<span><i class="fa fa-pencil"></i> Presentar escrito</span></a>
+</li>
+</ul>
+</div></td>
+<td class="text-center width-12"><a class="favorite text-center padding-left-sm" href="#" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:6:agregarAfavorito:outputLink" onclick="jsf.util.chain(this,event,'$(\'#favoriteProgress\').startFavoriteProgress();','mojarra.ab(this,event,\'action\',0,\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:6:agregarAfavorito:outputLink\')');return false">
+<script>
+				$("#favoriteProgress").spin(false);
+			</script>
+<i aria-hidden="true" class="fa fa-star-o" id="favoriteProgress"></i>
+<span></span></a></td>
+</tr>
+<tr>
+<td class="column"> 030008/2016</td>
+<td class="column">JUZGADO FEDERAL DE PRUEBA 3</td>
+<td class="column">ACTOR DE PRUEBA OCHO C/ ANSES DE PRUEBA S/REAJUSTES VARIOS</td>
+<td class="column">EN DESPACHO</td>
+<td class="column">4/02/2020</td>
+<td class="text-center">
+<div aria-label="..." class="btn-group" role="group"><a class="btn btn-default btn-sm no-margin" href="#" onclick="jsf.util.chain(this,event,'PF(\'dialog\').show();','mojarra.jsfcljs(document.getElementById(\'tablaConsultaLista:tablaConsultaForm\'),{\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:7:j_idt230\':\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:7:j_idt230\'},\'\')');return false">
+<i aria-hidden="true" class="fa fa-eye fa-lg"></i>
+<span class="sr-only">visualizar expediente: </span></a>
+<button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle" data-toggle="dropdown" type="button">
+<span class="caret"></span>
+<span class="sr-only">mas opciones</span>
+</button>
+<ul class="dropdown-menu text-left" style="min-width: auto; z-index:99999;">
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:7:j_idt234':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:7:j_idt234','conversationPropagation':'join'},'');return false">
+<span class="sr-only">Libro digital</span>
+<span><i class="fa fa-desktop"></i>  Libro digital</span></a>
+</li>
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:7:j_idt241':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:7:j_idt241','conversationPropagation':'join'},'_blank');return false" style="color:darkslategray">
+<span class="sr-only">Presentar escrito</span>
+<span><i class="fa fa-pencil"></i> Presentar escrito</span></a>
+</li>
+</ul>
+</div></td>
+<td class="text-center width-12"><a class="favorite text-center padding-left-sm" href="#" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:7:agregarAfavorito:outputLink" onclick="jsf.util.chain(this,event,'$(\'#favoriteProgress\').startFavoriteProgress();','mojarra.ab(this,event,\'action\',0,\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:7:agregarAfavorito:outputLink\')');return false">
+<script>
+				$("#favoriteProgress").spin(false);
+			</script>
+<i aria-hidden="true" class="fa fa-star-o" id="favoriteProgress"></i>
+<span></span></a></td>
+</tr>
+<tr>
+<td class="column"> 040009/2018</td>
+<td class="column">JUZGADO FEDERAL DE PRUEBA 4 - SECRETARIA PENAL</td>
+<td class="column">ACTOR DE PRUEBA NUEVE S/INFRACCION LEY DE PRUEBA</td>
+<td class="column">EN LETRA</td>
+<td class="column">16/04/2024</td>
+<td class="text-center">
+<div aria-label="..." class="btn-group" role="group"><a class="btn btn-default btn-sm no-margin" href="#" onclick="jsf.util.chain(this,event,'PF(\'dialog\').show();','mojarra.jsfcljs(document.getElementById(\'tablaConsultaLista:tablaConsultaForm\'),{\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:8:j_idt230\':\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:8:j_idt230\'},\'\')');return false">
+<i aria-hidden="true" class="fa fa-eye fa-lg"></i>
+<span class="sr-only">visualizar expediente: </span></a>
+<button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle" data-toggle="dropdown" type="button">
+<span class="caret"></span>
+<span class="sr-only">mas opciones</span>
+</button>
+<ul class="dropdown-menu text-left" style="min-width: auto; z-index:99999;">
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:8:j_idt234':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:8:j_idt234','conversationPropagation':'join'},'');return false">
+<span class="sr-only">Libro digital</span>
+<span><i class="fa fa-desktop"></i>  Libro digital</span></a>
+</li>
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:8:j_idt241':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:8:j_idt241','conversationPropagation':'join'},'_blank');return false" style="color:darkslategray">
+<span class="sr-only">Presentar escrito</span>
+<span><i class="fa fa-pencil"></i> Presentar escrito</span></a>
+</li>
+</ul>
+</div></td>
+<td class="text-center width-12"><a class="favorite text-center padding-left-sm" href="#" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:8:agregarAfavorito:outputLink" onclick="jsf.util.chain(this,event,'$(\'#favoriteProgress\').startFavoriteProgress();','mojarra.ab(this,event,\'action\',0,\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:8:agregarAfavorito:outputLink\')');return false">
+<script>
+				$("#favoriteProgress").spin(false);
+			</script>
+<i aria-hidden="true" class="fa fa-star-o" id="favoriteProgress"></i>
+<span></span></a></td>
+</tr>
+<tr>
+<td class="column"> 050010/2021</td>
+<td class="column">JUZGADO FEDERAL DE PRUEBA 5</td>
+<td class="column">ACTOR DE PRUEBA DIEZ C/ MUNICIPALIDAD DE PRUEBA S/EJECUCION FISCAL</td>
+<td class="column">EN LETRA</td>
+<td class="column">3/01/2024</td>
+<td class="text-center">
+<div aria-label="..." class="btn-group" role="group"><a class="btn btn-default btn-sm no-margin" href="#" onclick="jsf.util.chain(this,event,'PF(\'dialog\').show();','mojarra.jsfcljs(document.getElementById(\'tablaConsultaLista:tablaConsultaForm\'),{\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:9:j_idt230\':\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:9:j_idt230\'},\'\')');return false">
+<i aria-hidden="true" class="fa fa-eye fa-lg"></i>
+<span class="sr-only">visualizar expediente: </span></a>
+<button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle" data-toggle="dropdown" type="button">
+<span class="caret"></span>
+<span class="sr-only">mas opciones</span>
+</button>
+<ul class="dropdown-menu text-left" style="min-width: auto; z-index:99999;">
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:9:j_idt234':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:9:j_idt234','conversationPropagation':'join'},'');return false">
+<span class="sr-only">Libro digital</span>
+<span><i class="fa fa-desktop"></i>  Libro digital</span></a>
+</li>
+<li><a href="#" onclick="mojarra.jsfcljs(document.getElementById('tablaConsultaLista:tablaConsultaForm'),{'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:9:j_idt241':'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:9:j_idt241','conversationPropagation':'join'},'_blank');return false" style="color:darkslategray">
+<span class="sr-only">Presentar escrito</span>
+<span><i class="fa fa-pencil"></i> Presentar escrito</span></a>
+</li>
+</ul>
+</div></td>
+<td class="text-center width-12"><a class="favorite text-center padding-left-sm" href="#" id="tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:9:agregarAfavorito:outputLink" onclick="jsf.util.chain(this,event,'$(\'#favoriteProgress\').startFavoriteProgress();','mojarra.ab(this,event,\'action\',0,\'tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:9:agregarAfavorito:outputLink\')');return false">
+<script>
+				$("#favoriteProgress").spin(false);
+			</script>
+<i aria-hidden="true" class="fa fa-star-o" id="favoriteProgress"></i>
+<span></span></a></td>
+</tr>
+</tbody>
+</table>
+<style>
+			.no-pagination-background{
+			    background: none !important;
+	    		color: #ffffff !important;
+	    		font-size: 2rem;
+			}
+			.first-page{
+				margin-right:2rem !important;
+			}
+			.last-page{
+				margin-left:2rem !important;
+			}
+			</style><div class="text-center background-gradient-blue" id="tablaConsultaLista:tablaConsultaForm:j_idt275:divPagesAct" style="width: 100%;">
+<ul class="pagination no-margin no-padding">
+<li>
+</li>
+<li>
+</li>
+<li class="active"><span class="padding-pagination margin-pagination" id="tablaConsultaLista:tablaConsultaForm:j_idt275:j_idt285:0:j_idt287">
+<span>1</span></span>
+</li>
+<li>
+</li>
+<li>
+</li>
+</ul></div><div class="well text-center no-padding no-margin" id="tablaConsultaLista:tablaConsultaForm:j_idt320:j_idt321">
+<strong>Se han encontrado un total de 10 expediente(s).
+				</strong></div><input autocomplete="off" id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="-5705046952430423321:-880418505925492142"/>
+</form></div></div>
+</div>
+</div>
+</div>
+<div class="connect">
+</div><div class="ui-dialog ui-widget ui-widget-content ui-overlay-hidden ui-corner-all ui-shadow" id="j_idt329:dialog" style="overflow:hidden; margin:0; padding:0;"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span class="ui-dialog-title" id="j_idt329:dialog_title"></span></div><div class="ui-dialog-content ui-widget-content">
+<p><strong>Consulta en proceso</strong></p>
+<div class="progress progress-striped active">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="45" class="progress-bar" role="progressbar" style="width: 100%">
+</div>
+</div>
+<div class="text-center"><a class="btn btn-default" href="https://scw.pjn.gov.ar" id="j_idt329:cancelar" name="j_idt329:cancelar">
+						Cancelar
+					</a>
+</div></div></div><script id="j_idt329:dialog_s" type="text/javascript">$(function(){PrimeFaces.cw('Dialog','dialog',{id:'j_idt329:dialog',draggable:false,resizable:false,modal:true,width:'300',height:'110'});});</script><div class="ui-dialog ui-widget ui-widget-content ui-overlay-hidden ui-corner-all ui-shadow" id="j_idt333:dialogLong" style="overflow:hidden; margin:0; padding:0;"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span class="ui-dialog-title" id="j_idt333:dialogLong_title"></span></div><div class="ui-dialog-content ui-widget-content">
+<p><strong>Consulta en proceso</strong></p>
+<div class="progress progress-striped active">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="45" class="progress-bar" role="progressbar" style="width: 100%">
+</div>
+</div>
+<div class="alert alert-info">
+<i aria-hidden="true" class="fa fa-warning"></i><strong> Esta consulta es compleja y puede demorar algunos minutos.</strong>
+<br/>
+<div class="text-center">
+<strong>Por favor espere</strong>
+</div>
+</div></div></div><script id="j_idt333:dialogLong_s" type="text/javascript">$(function(){PrimeFaces.cw('Dialog','dialogLong',{id:'j_idt333:dialogLong',draggable:false,resizable:false,modal:true,width:'550',height:'170'});});</script>
+</div>
+<script type="text/javascript">
+			scw.analytics.trackPageView();
+		</script>
+</div>
+<div id="push"></div>
+<footer>
+<div class="container">
+<div class="row">
+<div class="widget col-xs-12 col-sm-12 col-md-6 col-lg-6">
+<h4>Contáctenos </h4>
+<p>
+<i aria-hidden="true" class="fa fa-globe"></i><span>Ingresando a: </span><a href="https://servicios.pjn.gov.ar" target="_blank">servicios.pjn.gov.ar</a>
+</p>
+</div>
+<div class="widget col-xs-12 col-sm-12 col-md-6 col-lg-6">
+<h4>Importante </h4>
+<p class="sangria" style="text-align: justify;"> Para una óptima visualización y utilización de las funcionalidades del sitio se recomienda acceder utilizando alguno de los siguientes navegadores: Google Chrome™ 3.0 o superior / Mozilla Firefox™ 11.0 o superior / Microsoft Internet Explorer™ 10.0 o superior.</p>
+<p>
+<span>Si desea descargar un navegador compatible, puede descargar Google Chrome desde el siguiente link externo:</span>
+<a class="btn btn-primary btn-xs" href="https://www.google.com/intl/es-419/chrome/" target="_blank">
+<i aria-hidden="true" class="fa fa-download"></i><span>Descargar</span>
+</a>
+</p>
+</div>
+</div>
+<div class="footer-border"></div>
+<div class="row">
+<div class="widget copyright col-12 col-sm-12 col-lg-12" style="text-align: center;"><a href="http://www.pjn.gov.ar" target="_blank">
+				PODER JUDICIAL DE LA NACION - REPUBLICA ARGENTINA - v6.12 
+				</a>
+</div>
+<br/>
+</div>
+</div>
+</footer><script type="text/javascript">new RichFaces.ui.Tooltip("j_idt83:j_idt88:j_idt90",{"ajax":{"incId":"1"} ,"target":"j_idt83:j_idt88:info_en_tramite","offset":[10,10] } )
+new RichFaces.ui.Tooltip("j_idt83:consultaExpediente:j_idt134",{"ajax":{"incId":"1"} ,"target":"j_idt83:consultaExpediente:info_en_tramite","offset":[10,10] } )
+new RichFaces.ui.Tooltip("tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:j_idt258",{"ajax":{"incId":"1"} ,"target":"tablaConsultaLista:tablaConsultaForm:j_idt179:dataTable:j_idt256","offset":[10,10] } )
+</script></body>
+</html>

@@ -1,0 +1,41 @@
+[project]
+name = "pjn-mcp"
+version = "0.1.0"
+description = "Servidor MCP para seguir expedientes del Poder Judicial de la Nación (SCW) usando la sesión autenticada del usuario."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "fastmcp>=2.10",
+    "playwright>=1.49",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[project.scripts]
+pjn-mcp = "pjn_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pjn_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-ra"
+
+[tool.pjn-mcp]
+# Notas de compatibilidad (de la investigación 2026-06):
+#   - fastmcp 3.x y playwright 1.60.0 son las versiones actuales.
+#   - Python 3.13.x es lo soportado oficialmente por playwright 1.60.0 (3.14 no
+#     está en los classifiers). La lógica pura (parsers, tracking) no depende de
+#     playwright y corre en cualquier 3.11+.

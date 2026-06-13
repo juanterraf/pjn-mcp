@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import asyncio
 import atexit
+import json
 import logging
 import os
 import sys
@@ -111,6 +112,14 @@ class PjnBrowser:
         self._channel = channel
         self._headless = headless
 
+        # Archivo donde se persisten las cookies de la sesión SSO. NECESARIO porque
+        # Chromium NO guarda las cookies de sesión (sin expiración, como las de
+        # Keycloak/JSESSIONID) en el perfil persistente entre cierres del contexto:
+        # verificado en vivo (al reabrir headless la sesión figuraba "expired"). Las
+        # guardamos/restauramos a mano para sobrevivir el switch headed->headless y
+        # los reinicios del proceso. Vive en el dir del perfil (gitignored).
+        self._session_file = self._user_data_dir / "session_cookies.json"
+
         self._pw = None  # instancia de async_playwright (Playwright)
         self._ctx: "BrowserContext | None" = None
         self._alive = False
@@ -172,6 +181,47 @@ class PjnBrowser:
             self._alive = False
 
         self._ctx.on("close", _on_close)
+
+        # Restaurar cookies de una sesión previa (si las hay) para no re-loguear.
+        await self._restore_session_locked()
+
+    async def _save_session(self) -> None:
+        """Guarda las cookies actuales del contexto (sesión SSO) a disco.
+
+        Se llama tras detectar una sesión ACTIVE para que sobreviva al cierre del
+        contexto (switch headed->headless o reinicio del proceso). Best-effort.
+        """
+        ctx = self._ctx
+        if ctx is None:
+            return
+        try:
+            cookies = await ctx.cookies()
+            if cookies:
+                self._user_data_dir.mkdir(parents=True, exist_ok=True)
+                self._session_file.write_text(
+                    json.dumps(cookies, ensure_ascii=False), encoding="utf-8"
+                )
+                logger.info("Sesión guardada (%d cookies).", len(cookies))
+        except Exception as exc:  # noqa: BLE001
+            logger.debug("No se pudo guardar la sesión (ignorado): %s", exc)
+
+    async def _restore_session_locked(self) -> None:
+        """Inyecta en el contexto las cookies persistidas (si existen). Asume lock.
+
+        Restaura la sesión SSO previa. Si el servidor de Keycloak todavía tiene viva
+        la sesión, esto evita pedir login de nuevo. Best-effort: ante cualquier error
+        simplemente no restaura y se pedirá login.
+        """
+        ctx = self._ctx
+        if ctx is None or not self._session_file.exists():
+            return
+        try:
+            cookies = json.loads(self._session_file.read_text(encoding="utf-8"))
+            if cookies:
+                await ctx.add_cookies(cookies)
+                logger.info("Sesión restaurada (%d cookies).", len(cookies))
+        except Exception as exc:  # noqa: BLE001
+            logger.debug("No se pudo restaurar la sesión (ignorado): %s", exc)
 
     async def close(self) -> None:
         """Cierra el contexto y detiene Playwright (idempotente)."""
@@ -331,10 +381,22 @@ class PjnBrowser:
         # Recargar la página privada ya autenticado para tener un HTML/URL limpios.
         html, final_url = await self._goto(HOME_PRIVADO)
         status = detect_session(html, final_url)
-        logger.info("Login interactivo finalizado con estado %s", status.value)
+        logger.info("Login (headed) finalizado con estado %s", status.value)
 
-        # Volver a headless para operación normal en background.
+        if status is SessionStatus.ACTIVE:
+            # CRÍTICO: persistir la sesión ANTES de cerrar el contexto headed. Si no,
+            # el switch a headless (que destruye y recrea el contexto) pierde las
+            # cookies de sesión de Keycloak y volvería a quedar deslogueado.
+            async with self._lock:
+                await self._save_session()
+
+        # Volver a headless para operación normal en background (restaura cookies).
         await self._ensure(headless=True)
+
+        # Verificar que la sesión efectivamente sobrevivió al pasaje a headless.
+        html, final_url = await self._goto(HOME_PRIVADO)
+        status = detect_session(html, final_url)
+        logger.info("Login interactivo finalizado (headless) con estado %s", status.value)
         return status
 
     async def fetch_lista_relacionados(self) -> ListaResult:
@@ -357,6 +419,10 @@ class PjnBrowser:
                 status.value,
                 final_url,
             )
+        else:
+            # Mantener frescas las cookies persistidas mientras la sesión esté viva.
+            async with self._lock:
+                await self._save_session()
         return parse_lista_relacionados(html)
 
     async def fetch_detalle_por_fila(self, row_index: int) -> DetalleExpediente:

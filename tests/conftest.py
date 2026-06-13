@@ -48,3 +48,9 @@ def html_sso() -> str:
 def html_captcha() -> str:
     """HTML de la consulta pública con captcha (PUBLIC_CAPTCHA)."""
     return _leer_fixture("home_publico_captcha.html")
+
+
+@pytest.fixture
+def html_detalle() -> str:
+    """HTML de la ficha de detalle de un expediente (expediente.seam, sanitizado)."""
+    return _leer_fixture("expediente_detalle_sanitized.html")

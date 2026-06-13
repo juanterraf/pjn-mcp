@@ -44,6 +44,10 @@ _TOTAL_RE = re.compile(r"total de\s+(\d+)\s+expediente", re.IGNORECASE)
 # Fecha dd/MM/yyyy (acepta día/mes de 1 o 2 dígitos, ej. "5/06/2026").
 _FECHA_RE = re.compile(r"\b\d{1,2}/\d{1,2}/\d{4}\b")
 
+# Número de expediente "NNNNNN/AAAA" (con o sin sigla de cámara delante y sufijos).
+# Sirve para distinguir el <span> del número del de "(agregar/quitar...)" del favorito.
+_NUMERO_EXP_RE = re.compile(r"\d{3,}/\d{4}")
+
 
 def _soup(html: str) -> BeautifulSoup:
     """Construye un :class:`BeautifulSoup` con parser ``lxml`` de forma tolerante.
@@ -238,22 +242,178 @@ def _looks_like_header(text: str) -> bool:
     )
 
 
-def _parse_movimientos(soup: BeautifulSoup) -> list[Movimiento]:
-    """Extrae movimientos/actuaciones de forma best-effort (sin fixture real).
+def _span_value(soup: BeautifulSoup, id_suffix: str) -> str:
+    """Texto del primer ``<span>`` cuyo ``id`` termina en ``id_suffix`` (cabecera del detalle).
 
-    PROVISIONAL: no se dispone de HTML real de la ficha de detalle, así que se
-    aplican dos heurísticas y se devuelve la primera que produzca filas:
-
-    1. Una tabla cuyo ``<thead>`` contenga headers tipo "Fecha"/"Tipo"/"Detalle".
-    2. Cualquier ``<tr>`` cuya primera celda contenga una fecha dd/MM/yyyy.
-
-    Mapea las columnas a ``Movimiento(fecha, tipo, detalle, oficina)`` de manera
-    posicional tolerante. Nunca lanza excepción: ante cualquier problema devuelve
-    ``[]`` para no romper el detalle completo.
+    La ficha de detalle (``expediente.seam``) publica los datos generales en spans
+    con ids del tipo ``expediente:j_idtNNN:detailCover`` (carátula),
+    ``...:detailDependencia``, ``...:detailSituation``, ``...:detailCamera``. El
+    ``j_idtNNN`` es autogenerado, por eso anclamos por sufijo estable.
     """
-    movimientos: list[Movimiento] = []
+    try:
+        for span in soup.find_all("span", id=True):
+            sid = span.get("id", "")
+            if isinstance(sid, str) and sid.endswith(id_suffix):
+                return _cell_text(span)
+    except Exception:
+        return ""
+    return ""
 
-    # Heurística 1: tabla con headers reconocibles.
+
+def _numero_desde_label(soup: BeautifulSoup) -> str:
+    """Extrae el número de expediente del bloque ``<label>Expediente:</label> <span>...``.
+
+    En la ficha de detalle el número no tiene id propio: es el primer ``<span>`` del
+    ``form-group`` cuyo ``<label>`` dice "Expediente". Se busca ese label y se toma
+    el texto del span hermano dentro del mismo grupo.
+    """
+    try:
+        for label in soup.find_all("label"):
+            if _cell_text(label).rstrip(":").strip().lower() == "expediente":
+                group = label.find_parent(class_="form-group") or label.parent
+                if group is None:
+                    continue
+                for span in group.find_all("span"):
+                    txt = _cell_text(span)
+                    # El span del número trae el formato "<SIGLA> NNNNNN/AAAA"; evitamos
+                    # el span del link de favorito ("(agregar/quitar...)").
+                    if txt and _NUMERO_EXP_RE.search(txt):
+                        return txt
+    except Exception:
+        return ""
+    return ""
+
+
+def _action_table(soup: BeautifulSoup) -> Tag | None:
+    """Localiza la tabla de actuaciones cuyo ``id`` termina en ``:action-table``."""
+    try:
+        for table in soup.find_all("table", id=True):
+            tid = table.get("id", "")
+            if isinstance(tid, str) and tid.endswith(":action-table"):
+                return table
+    except Exception:
+        return None
+    return None
+
+
+def _header_index_map(table: Tag) -> dict[str, int]:
+    """Mapea nombre lógico de columna -> índice, leyendo el ``<thead>`` de la tabla.
+
+    Tolerante al orden real de columnas (oficina/fecha/tipo/detalle/foja).
+    """
+    headers = [_cell_text(th) for th in table.find_all("th")]
+    low = [h.lower() for h in headers]
+
+    def _idx(*claves: str) -> int:
+        for i, h in enumerate(low):
+            if any(k in h for k in claves):
+                return i
+        return -1
+
+    return {
+        "oficina": _idx("oficina"),
+        "fecha": _idx("fecha"),
+        "tipo": _idx("tipo", "actuaci"),
+        "detalle": _idx("descrip", "detalle"),
+        "foja": _idx("a fs", "fs.", "foja"),
+    }
+
+
+def _cell_value_text(cell: Tag) -> str:
+    """Texto "real" de una celda de actuación, descartando los ``<span class="sr-only">``.
+
+    Cada celda trae ``<span class="sr-only">Fecha: </span><span class="font-color-black">VALOR</span>``;
+    nos quedamos con el contenido del span de valor (o el texto sin el rótulo sr-only).
+    """
+    try:
+        valor = cell.find("span", class_="font-color-black")
+        if valor is not None:
+            return _cell_text(valor)
+        # Sin span de valor: tomar el texto quitando los sr-only (rótulos accesibles).
+        for sr in cell.find_all("span", class_="sr-only"):
+            sr.extract()
+        return _cell_text(cell)
+    except Exception:
+        return _cell_text(cell)
+
+
+def _documento_url(cell: Tag) -> str:
+    """Extrae el enlace al documento de una celda de acciones (``viewer.seam``).
+
+    Prefiere el enlace de "ver" (sin ``download=true``); si no, el de descarga.
+    Devuelve la ruta relativa tal cual aparece (``/scw/viewer.seam?...``) o ``""``.
+    """
+    try:
+        ver = ""
+        descarga = ""
+        for a in cell.find_all("a", href=True):
+            href = a.get("href", "")
+            if not isinstance(href, str) or "viewer.seam" not in href:
+                continue
+            if "download=true" in href:
+                descarga = descarga or href
+            else:
+                ver = ver or href
+        return ver or descarga
+    except Exception:
+        return ""
+
+
+def _parse_movimientos(soup: BeautifulSoup) -> list[Movimiento]:
+    """Extrae las actuaciones de la ficha de detalle.
+
+    Estrategia principal (anclada a HTML real): la tabla ``expediente:action-table``
+    con columnas [acciones, OFICINA, FECHA, TIPO, DESCRIPCIÓN/DETALLE, A FS.]. Se
+    mapean las columnas por el ``<thead>`` (tolerante al orden) y se toma el texto de
+    valor de cada celda (ignorando los rótulos ``sr-only``), más el enlace al
+    documento de la columna de acciones.
+
+    Fallback best-effort (otras vistas): tabla con headers reconocibles, y por último
+    cualquier ``<tr>`` cuya primera celda sea una fecha dd/MM/yyyy. Nunca lanza.
+    """
+    # --- Estrategia principal: expediente:action-table -----------------------------
+    table = _action_table(soup)
+    if table is not None:
+        try:
+            cols = _header_index_map(table)
+            body = table.find("tbody") or table
+            movs: list[Movimiento] = []
+            for tr in body.find_all("tr", recursive=False) or body.find_all("tr"):
+                tds = tr.find_all("td", recursive=False)
+                if not tds:
+                    continue
+
+                def _val(clave: str) -> str:
+                    i = cols.get(clave, -1)
+                    return _cell_value_text(tds[i]) if 0 <= i < len(tds) else ""
+
+                fecha = _val("fecha")
+                tipo = _val("tipo")
+                detalle = _val("detalle")
+                oficina = _val("oficina")
+                foja = _val("foja")
+                # La columna de acciones (índice 0 habitual) trae el link al documento.
+                doc = _documento_url(tds[0]) if tds else ""
+                # Saltar filas vacías (sin ningún dato).
+                if not any((fecha, tipo, detalle, oficina, doc)):
+                    continue
+                movs.append(
+                    Movimiento(
+                        fecha=fecha,
+                        tipo=tipo,
+                        detalle=detalle,
+                        oficina=oficina,
+                        foja=foja,
+                        documento_url=doc,
+                    )
+                )
+            if movs:
+                return movs
+        except Exception:
+            pass  # cae al fallback best-effort
+
+    # --- Fallback 1: tabla con headers reconocibles --------------------------------
+    movimientos: list[Movimiento] = []
     try:
         for table in soup.find_all("table"):
             headers = [
@@ -267,7 +427,6 @@ def _parse_movimientos(soup: BeautifulSoup) -> list[Movimiento]:
             joined = " ".join(headers)
             if not _looks_like_header(joined):
                 continue
-            # Mapa de columna -> índice según el header (tolerante a orden).
             low = [h.lower() for h in headers]
 
             def _idx(*claves: str) -> int:
@@ -286,13 +445,12 @@ def _parse_movimientos(soup: BeautifulSoup) -> list[Movimiento]:
                 tds = tr.find_all("td")
                 if not tds:
                     continue
-                vals = [_cell_text(td) for td in tds]
+                vals = [_cell_value_text(td) for td in tds]
 
                 def _get(i: int) -> str:
                     return vals[i] if 0 <= i < len(vals) else ""
 
                 fecha = _get(i_fecha)
-                # Filtra la fila de header repetida o filas sin fecha real.
                 if not _FECHA_RE.search(fecha):
                     continue
                 movimientos.append(
@@ -308,7 +466,7 @@ def _parse_movimientos(soup: BeautifulSoup) -> list[Movimiento]:
     except Exception:
         movimientos = []
 
-    # Heurística 2: filas cuya primera celda es una fecha dd/MM/yyyy.
+    # --- Fallback 2: filas cuya primera celda es una fecha dd/MM/yyyy --------------
     try:
         for tr in soup.find_all("tr"):
             tds = tr.find_all("td")
@@ -332,57 +490,57 @@ def _parse_movimientos(soup: BeautifulSoup) -> list[Movimiento]:
 
 
 def parse_detalle(html: str) -> DetalleExpediente:
-    """Parsea la ficha de detalle de un expediente (cabecera + movimientos).
+    """Parsea la ficha de detalle de un expediente (``expediente.seam``).
 
-    PROVISIONAL / best-effort: no se cuenta con HTML real de la ficha de detalle,
-    así que este parser es deliberadamente defensivo. Intenta extraer
-    ``numero``/``caratula``/``dependencia``/``situacion`` de encabezados
-    reconocibles (por etiquetas tipo "Carátula:", "Dependencia:", "Situación:") y
-    los movimientos vía :func:`_parse_movimientos`. Si la estructura difiere de lo
-    esperado, **no rompe**: devuelve los campos disponibles ("" si no se hallan) y
-    ``movimientos=[]`` en lugar de lanzar excepción. Debe revisarse cuando exista
-    un fixture real de la ficha.
+    Anclado a la estructura real capturada: la cabecera "Datos Generales" expone el
+    número (tras ``<label>Expediente:</label>``), la jurisdicción (``detailCamera``),
+    la dependencia (``detailDependencia``), la situación (``detailSituation``) y la
+    carátula (``detailCover``); las actuaciones viven en ``expediente:action-table``.
+
+    Es defensivo: si la estructura difiere (otra vista o HTML degradado), cae a una
+    extracción best-effort por etiquetas/headers y **nunca lanza**: devuelve los
+    campos disponibles ("" si no se hallan) y ``movimientos=[]``.
 
     :param html: HTML de la ficha de detalle.
     :returns: un :class:`DetalleExpediente`; nunca lanza excepción.
     """
     soup = _soup(html)
 
-    numero = ""
-    caratula = ""
-    dependencia = ""
-    situacion = ""
+    # --- Cabecera: primero por ids estables; fallback por etiqueta:valor en texto ---
+    numero = _numero_desde_label(soup)
+    jurisdiccion = _span_value(soup, "detailCamera")
+    dependencia = _span_value(soup, "detailDependencia")
+    situacion = _span_value(soup, "detailSituation")
+    caratula = _span_value(soup, "detailCover")
 
-    # Extracción de cabecera por pares "etiqueta: valor" en el texto de la página.
-    # Tolerante: busca patrones "<Etiqueta>: <valor>" cortando en fin de línea.
-    try:
-        texto = soup.get_text(separator="\n")
+    if not any((numero, caratula, dependencia, situacion)):
+        # Fallback: pares "etiqueta: valor" en el texto (vistas alternativas).
+        try:
+            texto = soup.get_text(separator="\n")
 
-        def _campo(*etiquetas: str) -> str:
-            for et in etiquetas:
-                # re.escape protege ante metacaracteres en la etiqueta y \b exige un
-                # límite de palabra para que "Expediente" NO matchee "Expedientes
-                # Relacionados" (prefijo) y contamine la cabecera con basura.
-                patron = re.compile(
-                    rf"{re.escape(et)}\b\s*:?\s*(.+)", re.IGNORECASE
-                )
-                for linea in texto.splitlines():
-                    linea = linea.strip()
-                    if not linea:
-                        continue
-                    m = patron.match(linea)
-                    if m:
-                        valor = " ".join(m.group(1).split())
-                        if valor:
-                            return valor
-            return ""
+            def _campo(*etiquetas: str) -> str:
+                for et in etiquetas:
+                    # re.escape + \b: "Expediente" NO debe matchear "Expedientes
+                    # Relacionados" (prefijo) y contaminar la cabecera con basura.
+                    patron = re.compile(rf"{re.escape(et)}\b\s*:?\s*(.+)", re.IGNORECASE)
+                    for linea in texto.splitlines():
+                        linea = linea.strip()
+                        if not linea:
+                            continue
+                        m = patron.match(linea)
+                        if m:
+                            valor = " ".join(m.group(1).split())
+                            if valor:
+                                return valor
+                return ""
 
-        numero = _campo("Expediente", "N° de Expediente", "Número")
-        caratula = _campo("Carátula", "Caratula")
-        dependencia = _campo("Dependencia", "Oficina", "Juzgado")
-        situacion = _campo("Situación", "Situacion")
-    except Exception:
-        numero = caratula = dependencia = situacion = ""
+            numero = numero or _campo("Expediente", "N° de Expediente", "Número")
+            caratula = caratula or _campo("Carátula", "Caratula")
+            dependencia = dependencia or _campo("Dependencia", "Oficina", "Juzgado")
+            situacion = situacion or _campo("Situación", "Sit. Actual", "Situacion")
+            jurisdiccion = jurisdiccion or _campo("Jurisdicción", "Jurisdiccion", "Cámara")
+        except Exception:
+            pass
 
     movimientos = _parse_movimientos(soup)
 
@@ -391,5 +549,6 @@ def parse_detalle(html: str) -> DetalleExpediente:
         caratula=caratula,
         dependencia=dependencia,
         situacion=situacion,
+        jurisdiccion=jurisdiccion,
         movimientos=movimientos,
     )

@@ -22,3 +22,6 @@ userdata/
 # Datos sensibles del recon (expedientes reales)
 recon/scw_privado.html
 recon/widget_rendered.html
+
+# Capturas en vivo (HTML real con datos personales) — NUNCA commitear
+recon/captures/

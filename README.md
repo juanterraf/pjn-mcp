@@ -72,7 +72,7 @@ tests/         # 28 tests de parsers/forms/tracking contra fixtures sanitizados.
 |---|---|
 | `login()` | Abre el navegador (headed) para que el usuario entre por SSO (una vez). |
 | `listar_mis_expedientes()` | Lista de relacionados: nº/clave, carátula, dependencia, situación, última actuación. |
-| `ver_expediente(row_index)` | Detalle + movimientos de una causa de tu lista (por índice de fila). |
+| `ver_expediente(row_index)` | Detalle + movimientos de una causa de tu lista (cabecera + tabla de actuaciones, con enlaces a los documentos). |
 | `seguir_expediente(clave)` / `dejar_de_seguir(clave)` | Marca/desmarca la causa para seguimiento (SQLite local). |
 | `revisar_movimientos()` | Compara "Últ. Act." y devuelve **solo las causas seguidas con novedad**. |
 
@@ -80,10 +80,12 @@ tests/         # 28 tests de parsers/forms/tracking contra fixtures sanitizados.
 (clave + carátula + última actuación de las causas elegidas) y **nunca la
 contraseña** (solo la sesión, en el perfil del navegador).
 
-> **Estado por tool:** `seguir`/`dejar_de_seguir`/`revisar_movimientos`/`listar` están
-> testeados a nivel de su lógica pura. `ver_expediente` (página de detalle) es
-> **provisional**: el parser de movimientos es best-effort porque todavía no hay un
-> HTML real capturado de la ficha de detalle; se endurecerá cuando exista ese fixture.
+> **Estado por tool:** todas las tools tienen su lógica pura testeada contra HTML
+> **real** (capturado en vivo y sanitizado). La ficha de detalle vive en
+> `expediente.seam?cid=...` (Seam): `ver_expediente` parsea la cabecera (nº,
+> jurisdicción, dependencia, situación, carátula) y la tabla `expediente:action-table`
+> (oficina, fecha, tipo, detalle, foja + enlace al documento `viewer.seam`). El parser
+> es defensivo y degrada a vacío ante estructuras desconocidas.
 
 ---
 
@@ -143,12 +145,15 @@ captcha**: solo compara la columna "Últ. Act." de la lista privada).
 
 ## Próximos pasos
 
-1. **Probar `login()` end-to-end** con una sesión real y capturar el HTML de la ficha
-   de **detalle** de un expediente para reemplazar el parser provisional de
-   `parse_detalle` por uno anclado a estructura real (con su test).
-2. **Paginación**: el fixture trae 1 sola página; cuando un usuario tenga >1, capturar
-   el HTML del paginador y completar el salto de página en `parsers`/`browser`.
-3. **`consultar_publico(...)`** (opcional): causas ajenas vía consulta pública, con el
+1. ✅ **`login()` end-to-end + ficha de detalle**: probado con sesión real; el parser
+   de `parse_detalle` quedó anclado a la estructura real (`expediente:action-table`),
+   con fixture sanitizado y tests.
+2. **Paginación de la lista**: el usuario de prueba tiene 1 sola página (paginador
+   `divPagesAct` presente pero con una sola). Cuando haya >1, capturar el postback del
+   paginador y completar el salto de página en `parsers`/`browser`.
+3. **Otras solapas del detalle**: hoy se parsea sólo "Actuaciones"; faltan
+   "Intervinientes", "Vinculados" y "Recursos" (cada una es otro tab JSF).
+4. **`consultar_publico(...)`** (opcional): causas ajenas vía consulta pública, con el
    captcha resuelto puntualmente por el usuario.
 
 > Cómo se construyó: investigación y la implementación inicial se orquestaron con

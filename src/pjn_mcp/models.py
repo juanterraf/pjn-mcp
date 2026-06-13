@@ -52,12 +52,20 @@ class Expediente:
 
 @dataclass(frozen=True, slots=True)
 class Movimiento:
-    """Una actuación/movimiento de la ficha de detalle del expediente."""
+    """Una actuación/movimiento de la ficha de detalle del expediente.
+
+    Mapea una fila de la tabla ``expediente:action-table``: OFICINA, FECHA, TIPO,
+    DESCRIPCIÓN/DETALLE y "A FS." (``foja``). ``documento_url`` es el enlace al
+    documento asociado (``/scw/viewer.seam?id=...&tipoDoc=...``) cuando la actuación
+    lo tiene; vacío si no hay documento descargable.
+    """
 
     fecha: str
     tipo: str
     detalle: str
     oficina: str = ""
+    foja: str = ""
+    documento_url: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -71,6 +79,7 @@ class DetalleExpediente:
     caratula: str
     dependencia: str
     situacion: str
+    jurisdiccion: str = ""
     movimientos: list[Movimiento] = field(default_factory=list)
 
     def to_dict(self) -> dict:

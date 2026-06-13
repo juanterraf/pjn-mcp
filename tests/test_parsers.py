@@ -122,6 +122,24 @@ def test_parse_detalle_html_vacio_no_lanza() -> None:
     assert detalle.movimientos == []
 
 
+def test_parse_detalle_ficha_real(html_detalle: str) -> None:
+    """Sobre la ficha real (sanitizada) extrae cabecera y las 15 actuaciones."""
+    d = parse_detalle(html_detalle)
+    # Cabecera (anclada a labels/ids estables detailCover/detailSituation/...).
+    assert "010001/2020" in d.numero          # número tras <label>Expediente:</label>
+    assert d.situacion == "EN DESPACHO"
+    assert d.caratula                          # carátula no vacía (detailCover)
+    assert d.dependencia                       # dependencia no vacía
+    assert d.jurisdiccion                      # jurisdicción (detailCamera)
+    # Actuaciones de expediente:action-table.
+    assert len(d.movimientos) == 15
+    m0 = d.movimientos[0]
+    assert _FECHA_RE.match(m0.fecha)           # fecha dd/MM/yyyy
+    assert m0.oficina                          # OFICINA no vacía
+    assert m0.tipo                             # TIPO no vacío
+    assert m0.documento_url.startswith("/scw/viewer.seam")  # enlace al documento
+
+
 def test_parse_detalle_no_confunde_etiqueta_por_prefijo() -> None:
     """Regresión: 'Expedientes Relacionados' NO debe poblar numero (prefijo 'Expediente').
 

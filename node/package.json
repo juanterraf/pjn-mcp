@@ -1,0 +1,26 @@
+{
+  "name": "pjn-mcp",
+  "version": "0.1.0",
+  "description": "Servidor MCP (Node) para seguir expedientes del Poder Judicial de la Nación (SCW) — distribuible como .mcpb de un clic.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx --test tests/*.test.ts",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "cheerio": "^1.0.0",
+    "playwright-core": "^1.60.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

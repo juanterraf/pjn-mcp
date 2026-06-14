@@ -1,0 +1,37 @@
+{
+  "manifest_version": "0.2",
+  "name": "pjn-mcp",
+  "display_name": "PJN — Seguimiento de Expedientes",
+  "version": "0.1.0",
+  "description": "Seguí tus expedientes del Poder Judicial de la Nación (SCW) sin captcha: login una vez por SSO y revisá novedades comparando la última actuación.",
+  "long_description": "Servidor MCP local que se apoya en tu sesión autenticada del SCW (sso.pjn.gov.ar) usando el Google Chrome ya instalado en tu equipo. Hacés login una sola vez en una ventana; luego lista tus expedientes relacionados, abre el detalle/movimientos y te avisa qué causas seguidas cambiaron — todo local y sin guardar tu contraseña.",
+  "author": {
+    "name": "juanterraf"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/server.js"],
+      "env": {
+        "NODE_OPTIONS": "--no-warnings"
+      }
+    }
+  },
+  "tools": [
+    { "name": "login", "description": "Abre el navegador para iniciar sesión en el PJN (una vez)." },
+    { "name": "listar_mis_expedientes", "description": "Lista tus expedientes relacionados." },
+    { "name": "ver_expediente", "description": "Detalle y movimientos de un expediente de tu lista." },
+    { "name": "seguir_expediente", "description": "Marca un expediente para seguimiento local." },
+    { "name": "dejar_de_seguir", "description": "Deja de seguir un expediente." },
+    { "name": "revisar_movimientos", "description": "Avisa qué expedientes seguidos cambiaron (sin captcha)." }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": {
+      "node": ">=22.0.0"
+    }
+  }
+}

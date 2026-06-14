@@ -55,6 +55,12 @@ catálogo (`api.pjn.gov.ar`). El catálogo real de apps (de `GET https://api.pjn
 **Motor:** Playwright + perfil de Chrome persistente. El usuario se loguea **una vez**
 (headed, sin captcha); la sesión persiste; cuando expira, se pide re-login.
 
+> **Persistencia de sesión (verificada en vivo):** Chromium NO retiene por sí solo las
+> cookies de sesión de Keycloak en el perfil entre cierres del contexto, así que
+> `browser.py` las **guarda y restaura** explícitamente (`<perfil>/session_cookies.json`).
+> Probado end-to-end: login headed → switch a headless → sigue `active`, y un proceso
+> nuevo headless **sin login** reutiliza la sesión (lista + detalle reales).
+
 Diseño clave: **la lógica pura está separada de Playwright**, así se testea sin navegador.
 
 ```

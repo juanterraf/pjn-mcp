@@ -3,12 +3,17 @@
 MCP para seguir expedientes del PJN sin pelear con el captcha, apoyándose en la
 sesión autenticada del usuario (SSO Keycloak).
 
-> **Estado: MVP del servidor MCP construido y testeado.** El núcleo de valor
-> (login, listar, seguir, revisar movimientos) está implementado en
-> [`src/pjn_mcp/`](src/pjn_mcp/) con **28 tests** sobre la lógica pura (parsers,
-> forms, tracking) anclados a un fixture HTML real **sanitizado** (sin datos
-> personales). La capa Playwright (`browser.py`) está implementada pero no se
-> verifica en CI porque requiere una sesión SSO real del usuario.
+> **Estado: servidor MCP funcionando, verificado end-to-end contra el sitio real.**
+> Hay **dos implementaciones equivalentes** (mismas 6 tools, misma lógica):
+>
+> - **[`node/`](node/) — Node/TypeScript → recomendada para distribuir.** Se empaqueta
+>   como **MCP Bundle (`.mcpb`)** de **un clic** en Claude Desktop (Win/Mac): el usuario
+>   no instala Python ni Node (Claude Desktop trae Node). Usa el **Chrome del sistema**
+>   (`channel:'chrome'`, sin descargar Chromium) y `node:sqlite` (0 módulos nativos).
+>   29 tests verdes + E2E ACTIVE verificado en vivo (login → lista → detalle).
+> - **[`src/pjn_mcp/`](src/pjn_mcp/) — Python (referencia).** 29 tests; E2E verificado
+>   en vivo. Útil para correr local con `pip` o como referencia.
+>
 > El reconocimiento original se ejecutó el **2026-06-11**; sus artefactos están en
 > [`recon/`](recon/).
 

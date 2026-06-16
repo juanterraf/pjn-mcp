@@ -29,7 +29,7 @@ sesión autenticada del usuario (SSO Keycloak).
 
 ## Instalar y usar en Claude Desktop (un clic)
 
-1. **Descargá** el archivo **`pjn-mcp-0.1.0.mcpb`** desde
+1. **Descargá** el archivo **`.mcpb`** (`pjn-mcp-X.Y.Z.mcpb`) desde
    [Releases](https://github.com/juanterraf/pjn-mcp/releases/latest) (sección *Assets*).
 2. Abrí **Claude Desktop → Settings → Extensions** y **arrastrá** el `.mcpb` ahí
    (o hacé doble clic en el archivo).

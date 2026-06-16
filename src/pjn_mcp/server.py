@@ -93,11 +93,14 @@ mcp: FastMCP = FastMCP(
 # --------------------------------------------------------------------------- #
 @mcp.tool
 async def login() -> dict:
-    """Abre el navegador (una sola vez) para que inicies sesión en el PJN.
+    """Inicia sesión en el PJN abriendo una ventana de Google Chrome.
 
-    Lanza Chromium contra el SSO de Keycloak del PJN (sin captcha) y espera a que
-    completes el login manualmente. La sesión queda persistida en el perfil del
-    navegador, así que normalmente solo hace falta llamar a esta tool una vez.
+    IMPORTANTE: al ejecutarse SE ABRE UNA VENTANA DE CHROME en la pantalla del
+    usuario, con el login del PJN (SSO Keycloak). El usuario debe escribir su usuario
+    y contraseña EN ESA VENTANA (nunca en el chat: la contraseña no se comparte con
+    Claude). Antes o al llamarla, avisá al usuario: «Se va a abrir una ventana de
+    Chrome; completá ahí tu usuario y contraseña del PJN». La sesión queda persistida
+    (normalmente solo hace falta una vez) y no hay captcha.
 
     Returns:
         dict con ``session`` (estado de sesión detectado) y un ``mensaje`` de ayuda.
@@ -113,16 +116,24 @@ async def login() -> dict:
 
     status = _as_status(status)
     if status is SessionStatus.ACTIVE:
-        mensaje = "Sesión iniciada correctamente. Ya podés listar tus expedientes."
-    elif status is SessionStatus.EXPIRED:
-        mensaje = "No se detectó sesión activa. Volvé a intentar el login."
+        mensaje = (
+            "✅ Sesión iniciada correctamente. Ya podés pedirme que liste tus "
+            "expedientes o que revise novedades."
+        )
     elif status is SessionStatus.PUBLIC_CAPTCHA:
         mensaje = (
-            "Cayó a la consulta pública con captcha. Asegurate de loguearte por SSO "
-            "(homePrivado.seam) y reintentá."
+            "Se abrió la consulta pública (con captcha) en vez del acceso privado. "
+            "Volvé a pedirme iniciar sesión e ingresá por tu usuario del PJN (SSO)."
         )
     else:
-        mensaje = "Estado de sesión desconocido tras el intento de login."
+        # EXPIRED / UNKNOWN: el login no se confirmó (no se completó o la espera de
+        # esta llamada se agotó). Guiá al usuario hacia la ventana de Chrome.
+        mensaje = (
+            "Se abrió una ventana de Google Chrome para iniciar sesión en el PJN. "
+            "Si sigue abierta, escribí ahí tu usuario y contraseña. Si YA te logueaste, "
+            "pedime que liste tus expedientes (la sesión pudo guardarse igual). Si la "
+            "ventana se cerró, pedime de nuevo «iniciá sesión»."
+        )
     return {"session": status.value, "mensaje": mensaje}
 
 

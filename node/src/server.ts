@@ -156,7 +156,7 @@ function jsonResult(obj: unknown): { content: Array<{ type: "text"; text: string
 // --------------------------------------------------------------------------- //
 
 /** Servidor MCP (creado en el import; NO lanza navegador ni DB). */
-const server = new McpServer({ name: "pjn-mcp", version: "0.1.0" });
+const server = new McpServer({ name: "pjn-mcp", version: "0.1.1" });
 
 // --------------------------------------------------------------------------- //
 // Tools.
@@ -166,9 +166,13 @@ server.registerTool(
   "login",
   {
     description:
-      "Abre el navegador (una sola vez) para que inicies sesión en el PJN por SSO " +
-      "Keycloak (sin captcha). La sesión queda persistida; normalmente solo hace " +
-      "falta llamarla una vez. Devuelve el estado de sesión y un mensaje de ayuda.",
+      "Inicia sesión en el PJN. IMPORTANTE: al ejecutarla SE ABRE UNA VENTANA DE " +
+      "GOOGLE CHROME en la pantalla del usuario, con el login del PJN (SSO Keycloak). " +
+      "El usuario debe escribir SU usuario y contraseña EN ESA VENTANA (nunca en el " +
+      "chat: la contraseña no se comparte con vos ni con Claude). Antes o al llamarla, " +
+      "AVISÁ al usuario: «Se va a abrir una ventana de Chrome; completá ahí tu usuario " +
+      "y contraseña del PJN». La sesión queda persistida y normalmente solo hace falta " +
+      "una vez. Sin captcha. Puede tardar mientras el usuario completa el login.",
   },
   async () => {
     try {
@@ -177,15 +181,22 @@ server.registerTool(
       const status = asStatus(raw);
       let mensaje: string;
       if (status === SessionStatus.ACTIVE) {
-        mensaje = "Sesión iniciada correctamente. Ya podés listar tus expedientes.";
-      } else if (status === SessionStatus.EXPIRED) {
-        mensaje = "No se detectó sesión activa. Volvé a intentar el login.";
+        mensaje =
+          "✅ Sesión iniciada correctamente. Ya podés pedirme que liste tus " +
+          "expedientes o que revise novedades.";
       } else if (status === SessionStatus.PUBLIC_CAPTCHA) {
         mensaje =
-          "Cayó a la consulta pública con captcha. Asegurate de loguearte por SSO " +
-          "(homePrivado.seam) y reintentá.";
+          "Se abrió la consulta pública (con captcha) en vez del acceso privado. " +
+          "Volvé a pedirme iniciar sesión y, en la ventana de Chrome, ingresá por tu " +
+          "usuario del PJN (SSO).";
       } else {
-        mensaje = "Estado de sesión desconocido tras el intento de login.";
+        // EXPIRED / UNKNOWN: el login no se confirmó (no se completó, o la espera de
+        // esta llamada se agotó). Guiá al usuario hacia la ventana de Chrome.
+        mensaje =
+          "Se abrió una ventana de Google Chrome para iniciar sesión en el PJN. " +
+          "Si sigue abierta, escribí ahí tu usuario y contraseña. Si YA te logueaste, " +
+          "pedime que liste tus expedientes (la sesión pudo guardarse igual). Si la " +
+          "ventana se cerró, pedime de nuevo «iniciá sesión».";
       }
       return jsonResult({ session: status, mensaje });
     } catch (exc) {

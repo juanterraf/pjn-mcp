@@ -1,6 +1,6 @@
 [project]
 name = "pjn-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Servidor MCP para seguir expedientes del Poder Judicial de la Nación (SCW) usando la sesión autenticada del usuario."
 readme = "README.md"
 requires-python = ">=3.11"

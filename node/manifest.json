@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "pjn-mcp",
   "display_name": "PJN — Seguimiento de Expedientes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Seguí tus expedientes del Poder Judicial de la Nación (SCW) sin captcha: login una vez por SSO y revisá novedades comparando la última actuación.",
   "long_description": "Servidor MCP local que se apoya en tu sesión autenticada del SCW (sso.pjn.gov.ar) usando el Google Chrome ya instalado en tu equipo. Hacés login una sola vez en una ventana; luego lista tus expedientes relacionados, abre el detalle/movimientos y te avisa qué causas seguidas cambiaron — todo local y sin guardar tu contraseña.",
   "author": {

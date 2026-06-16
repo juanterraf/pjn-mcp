@@ -1,6 +1,6 @@
 {
   "name": "pjn-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Servidor MCP (Node) para seguir expedientes del Poder Judicial de la Nación (SCW) — distribuible como .mcpb de un clic.",
   "type": "module",
   "private": true,

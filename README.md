@@ -27,6 +27,55 @@ sesión autenticada del usuario (SSO Keycloak).
 
 ---
 
+## Instalar y usar en Claude Desktop (un clic)
+
+1. **Descargá** el archivo **`pjn-mcp-0.1.0.mcpb`** desde
+   [Releases](https://github.com/juanterraf/pjn-mcp/releases/latest) (sección *Assets*).
+2. Abrí **Claude Desktop → Settings → Extensions** y **arrastrá** el `.mcpb` ahí
+   (o hacé doble clic en el archivo).
+3. Claude Desktop avisará que es de un **editor no verificado** (es una build abierta,
+   sin firma de CA): confirmá la instalación.
+
+No hace falta instalar Python ni Node: Claude Desktop ya trae Node embebido.
+
+**Requisitos:** Windows o macOS · **Google Chrome** instalado (se usa tu Chrome) ·
+ser **usuario habilitado del SCW** con tus credenciales.
+
+### Cómo iniciar sesión (paso a paso)
+
+> El login **no se hace dentro de Claude**: se hace en una **ventana de Chrome** que
+> abre la extensión. Claude **nunca ve tu usuario ni tu contraseña** — solo conserva
+> la *sesión*.
+
+1. En el chat de Claude Desktop, pedí iniciar sesión. Por ejemplo:
+   > *"Iniciá sesión en el PJN"* — o — *"usá la herramienta login del PJN"*
+
+   Claude ejecuta la tool **`login`**.
+2. **Se abre una ventana de Google Chrome** en la pantalla de login del PJN
+   (SSO Keycloak).
+3. **Escribís tu usuario y contraseña en esa ventana del PJN** (la real, no en Claude).
+   Si tu organismo pide segundo factor, también lo completás ahí.
+4. Apenas entrás, la extensión **detecta el login, guarda la sesión y cierra la ventana**
+   visible (sigue trabajando en segundo plano). Claude responde *"Sesión iniciada"*.
+5. Listo: ya podés pedir *"listá mis expedientes"*, *"seguí el expediente …"*,
+   *"revisá novedades"*, *"abrí el detalle del expediente …"*.
+
+**Después del primer login** no hace falta repetirlo: la sesión queda guardada en tu
+equipo. Cuando el PJN la **expira** (a las pocas horas), las tools avisan
+`necesita_login`; ahí volvés a pedir *"iniciá sesión"* y repetís el paso del navegador.
+
+> ℹ️ Si Claude dice que la herramienta *"tardó/expiró"* pero vos **sí** completaste el
+> login en la ventana, no pasa nada: la sesión igual quedó guardada. Solo dale la
+> siguiente orden (p. ej. *"listá mis expedientes"*) y va a funcionar. (El login manual
+> puede tardar más que el tiempo de espera de una sola llamada.)
+
+### Las 6 tools
+`login` · `listar_mis_expedientes` · `ver_expediente` · `seguir_expediente` ·
+`dejar_de_seguir` · `revisar_movimientos` (compara la columna "Últ. Act." de la lista
+privada para avisarte novedades **sin abrir cada expediente ni resolver captcha**).
+
+---
+
 ## Hallazgos del reconocimiento (lo importante)
 
 El ecosistema PJN está detrás de **SSO Keycloak** (`sso.pjn.gov.ar`) y una API de

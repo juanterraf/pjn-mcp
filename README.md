@@ -18,6 +18,7 @@ sesión autenticada del usuario (SSO Keycloak).
 >   no instala Python ni Node (Claude Desktop trae Node). Usa el **Chrome del sistema**
 >   (`channel:'chrome'`, sin descargar Chromium) y `node:sqlite` (0 módulos nativos).
 >   29 tests verdes + E2E ACTIVE verificado en vivo (login → lista → detalle).
+>   **📦 Descargá el `.mcpb` listo en [Releases](https://github.com/juanterraf/pjn-mcp/releases/latest)** y arrastralo a Claude Desktop.
 > - **[`src/pjn_mcp/`](src/pjn_mcp/) — Python (referencia).** 29 tests; E2E verificado
 >   en vivo. Útil para correr local con `pip` o como referencia.
 >

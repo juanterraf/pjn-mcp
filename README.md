@@ -3,6 +3,13 @@
 MCP para seguir expedientes del PJN sin pelear con el captcha, apoyándose en la
 sesión autenticada del usuario (SSO Keycloak).
 
+> 🌐 **Proyecto abierto de [derechointeligente.com.ar](https://derechointeligente.com.ar).**
+> Toda la investigación, el reconocimiento y el código se publican **de forma pública y
+> gratuita** para **difundir las posibilidades que nos da la IA generativa**. Este
+> repositorio se construyó de punta a punta con IA —reconocimiento → investigación
+> actualizada → implementación → revisión adversarial → port a Node → empaquetado
+> `.mcpb`— orquestando agentes de Claude. Usalo, estudialo y compartilo.
+
 > **Estado: servidor MCP funcionando, verificado end-to-end contra el sitio real.**
 > Hay **dos implementaciones equivalentes** (mismas 6 tools, misma lógica):
 >
@@ -171,3 +178,26 @@ captcha**: solo compara la columna "Últ. Act." de la lista privada).
 > múltiples agentes (Fable orquestando ejecutores Opus), seguidas de una **revisión
 > adversarial** que encontró y corrigió 2 bugs reales (source-id JSF con escape, y
 > matching por prefijo en el detalle). Ver el historial de commits.
+
+---
+
+## Privacidad y uso responsable
+
+- **Todo local.** Cada persona corre el MCP en su propia máquina con **su** sesión y
+  **sus** credenciales; el servidor **nunca** ve ni guarda la contraseña (solo cookies
+  de sesión, en el perfil del navegador). Los datos de expedientes no salen de tu equipo.
+- **Sin datos reales en el repo.** Los fixtures de test están **sanitizados** (datos
+  ficticios); las capturas con datos reales quedan fuera del control de versiones.
+- **No es asesoramiento legal** ni un producto oficial del Poder Judicial. Es una
+  herramienta de automatización personal para usuarios ya habilitados del SCW.
+
+## Créditos y difusión
+
+Hecho por **[derechointeligente.com.ar](https://derechointeligente.com.ar)**.
+
+Publicamos **toda la investigación y el código de forma abierta** para mostrar, con un
+caso real y útil, **lo que hoy es posible con IA generativa**: relevar un sistema
+complejo, investigar el estado del arte, escribir software probado y empaquetarlo para
+distribuirlo —todo asistido por agentes—. Si te sirve, **difundilo**.
+
+Licencia: **MIT** (ver [`LICENSE`](LICENSE)). Contribuciones y forks, bienvenidos.
